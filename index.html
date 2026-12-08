@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>教學影片庫</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 鄉間市集海報般的親切感，老師自己的影片收藏
+   IDEA: 一張貼在教室門口的活動海報，下面接著影片卡牆
+   PICTURE: 咖啡色線條插畫：老師拿指揮棒指著大螢幕，孩子坐在山丘上舉手
+   COLOUR/TYPE: 芥末黃底、咖啡墨色、奶油白山丘、橘色圓章、墨綠直條；思源黑體 900 手寫感標題 + Caveat 英文草寫
+   LAYOUT: 黃色海報頭（大標、貼網址欄、插畫場景）→ 奶油色卡片牆 → 虛線頁尾 */
+:root{color-scheme:light dark;
+  --yel:#f3c437;--brn:#55361c;--org:#e86a2c;--grn:#2e6a3e;--tan:#e8c98e;--cream:#fbf4e2;
+  --ink:light-dark(#55361c,#f3e6cf);--bg:light-dark(#fbf4e2,#211810);--card:light-dark(#fffdf6,#2e2217);
+  --line:light-dark(#e3cfa6,#4a3826);--mut:light-dark(#86684a,#c9b28f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
+    <!-- 小孩舉著播放看板 -->
+    <symbol id="kidArt" viewBox="0 0 200 210">
+      <g stroke="#55361c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)">
+        <path d="M30 200q8-12 14 0M150 200q6-14 14 0M46 201h108" fill="none"/>
+        <line x1="88" y1="146" x2="70" y2="96" stroke-width="11"/><line x1="88" y1="146" x2="70" y2="96" stroke="#fffdf6" stroke-width="5"/>
+        <line x1="112" y1="146" x2="130" y2="96" stroke-width="11"/><line x1="112" y1="146" x2="130" y2="96" stroke="#fffdf6" stroke-width="5"/>
+        <rect x="36" y="14" width="128" height="84" rx="10" fill="#fffdf6" transform="rotate(-3 100 56)"/>
+        <circle cx="100" cy="56" r="22" fill="#e86a2c"/><path d="M92 44l20 12-20 12z" fill="#fbf4e2"/>
+        <circle cx="70" cy="94" r="6" fill="#fbf4e2"/><circle cx="130" cy="94" r="6" fill="#fbf4e2"/>
+        <path d="M92 176l-2 20M108 176l2 20" fill="none"/>
+        <ellipse cx="88" cy="198" rx="8" ry="4" fill="#55361c"/><ellipse cx="112" cy="198" rx="8" ry="4" fill="#55361c"/>
+        <path d="M82 178q0-36 18-40q18 4 18 40z" fill="#fffdf6"/>
+        <path d="M86 154h28M84 166h32" fill="none" stroke-width="2.5"/>
+        <circle cx="100" cy="120" r="17" fill="#fbf4e2"/>
+        <path d="M83 118q0-18 17-18t17 18q-7-8-17-7q-10-1-17 7z" fill="#55361c"/>
+        <circle cx="94" cy="122" r="2" fill="#55361c" stroke="none"/><circle cx="106" cy="122" r="2" fill="#55361c" stroke="none"/>
+        <path d="M95 129q5 4 10 0" fill="none" stroke-width="2.5"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<style>
+.top{background:var(--yel);color:var(--brn);position:relative;overflow:hidden;padding:clamp(22px,3.5vw,40px) max(5vw,16px) 0}
+.head{max-width:1240px;margin:0 auto;position:relative;text-align:center}
+.script{font:600 clamp(22px,2.6vw,30px)/1 Caveat,cursive;transform:rotate(-4deg);display:inline-block;margin-bottom:6px}
+h1{margin:0;font-weight:900;font-size:clamp(50px,9vw,104px);line-height:1.05;letter-spacing:.02em;filter:url(#rough)}
+h1 span{display:inline-block}
+h1 .c{background:var(--org);color:var(--cream);border-radius:50%;width:1.12em;height:1.12em;line-height:1.1em;font-size:.86em;vertical-align:.05em;margin:0 .04em}
+.sub{margin:10px auto 0;font-weight:700;font-size:clamp(15px,1.6vw,18px);background:var(--cream);display:inline-block;padding:4px 16px;border-radius:6px;border:2px solid var(--brn)}
+.badge{position:absolute;left:0;top:10px;width:104px;height:104px;border-radius:50%;background:var(--org);color:var(--cream);display:grid;place-content:center;text-align:center;line-height:1.1;transform:rotate(-8deg);font-weight:700;font-size:15px}
+.badge b{font-size:38px;font-weight:900;display:block}
+.vtag{position:absolute;right:0;top:0;writing-mode:vertical-rl;background:var(--grn);color:#fff;font-weight:700;font-size:15px;padding:12px 7px;letter-spacing:.12em}
+.quick{display:flex;gap:10px;max-width:760px;margin:22px auto 0;flex-wrap:wrap}
+.quick input{flex:1 1 300px;height:56px;border:3px solid var(--brn);border-radius:14px;padding:0 18px;font-size:17px;background:var(--cream);color:var(--brn)}
+.btn{height:46px;border-radius:12px;padding:0 18px;font-weight:700;background:var(--card);border:2px solid var(--line)}
+.btn.o{background:var(--org);color:#fff;border:3px solid var(--brn);box-shadow:0 4px 0 var(--brn)}
+.quick .btn{height:56px;font-size:18px;padding:0 26px}
+.tools{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.tools .btn{height:40px;background:transparent;color:var(--brn);border-color:var(--brn);font-weight:500;font-size:15px}
+.sync{align-self:center;font-size:14px;font-weight:700;padding:4px 12px;border-radius:999px}
+.sync:empty{display:none}.sync.ok{background:var(--grn);color:#fff}.sync.bad{background:var(--org);color:#fff}.sync.wait{background:var(--cream)}
+.scene{display:block;width:100%;max-width:980px;height:auto;aspect-ratio:900/250;max-height:250px;margin:6px auto 0;position:relative;z-index:1}
+.hill{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(60px,9vw,110px);display:block}
+@media(max-width:760px){.badge{position:static;margin:0 auto 10px;width:86px;height:86px;font-size:13px}.badge b{font-size:30px}.vtag{display:none}.quick .btn{flex:1 1 100%}}
+</style>
+<header class="top">
+  <div class="head">
+    <div class="badge" aria-live="polite">共<b id="num">0</b>部影片</div>
+    <div class="vtag">老師的私房片單</div>
+    <div class="script">Teaching Video Library</div>
+    <h1><span style="transform:rotate(-4deg)">教</span><span style="transform:rotate(3deg) translateY(4px)">學</span><span class="c">影</span><span style="transform:rotate(-2deg)">片</span><span style="transform:rotate(5deg) translateY(-3px)">庫</span></h1>
+    <div class="sub">貼上 YouTube 或網頁連結 ‧ 加標籤 ‧ 上課一鍵投大螢幕</div>
+    <form class="quick" id="quick">
+      <input id="qurl" type="url" placeholder="貼上網址，例如 https://youtu.be/…" aria-label="網址" autocomplete="off">
+      <button class="btn o" type="submit">＋ 新增</button>
+    </form>
+    <div class="tools">
+      <button class="btn" type="button" id="exp">匯出備份</button>
+      <button class="btn" type="button" id="impBtn">匯入備份</button>
+      <input type="file" id="imp" accept=".json,application/json" hidden>
+      <button class="btn" type="button" id="cloudBtn">☁ 雲端同步</button>
+      <span class="sync" id="sync"></span>
+    </div>
+  </div>
+  <svg class="hill" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62Q180 18 380 50T760 46T1140 34T1440 56V110H0z" fill="var(--bg)"/></svg>
+  <!-- 場景：老師指著大螢幕，兩個孩子坐著看 -->
+  <svg class="scene" viewBox="0 0 900 250" preserveAspectRatio="xMidYMax meet" role="img" aria-label="老師用指揮棒指著大螢幕，孩子們坐在地上觀看">
+    <g stroke="#55361c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)">
+      <!-- 地面小草與筆觸 -->
+      <path d="M60 236l5-12 3 12 5-9 2 9M820 236l4-11 4 11 4-8 2 8M300 238l4-9 3 9M600 238l3-10 4 10" fill="none" stroke-width="2.5"/>
+      <path d="M120 242h22M160 246h14M470 246h30M690 244h20M860 242h16" fill="none" stroke-width="2"/>
+      <!-- 大螢幕 -->
+      <path d="M382 172l-14 62M518 172l14 62M374 212h152" fill="none"/>
+      <path d="M450 26q-8-16-22-22q16 2 24 20M452 26q6-18 22-22q-10 8-18 24" fill="#2e6a3e"/>
+      <rect x="330" y="24" width="240" height="152" rx="16" fill="#9a6535"/>
+      <path d="M340 40l8-6M340 62l10-8M340 150l10-8M556 44l8-6M556 140l8-8M552 166l10-8M420 168l10-6M480 168l10-6" fill="none" stroke="#6d4522" stroke-width="2.5"/>
+      <rect x="348" y="40" width="204" height="118" rx="8" fill="#fbf4e2"/>
+      <circle cx="450" cy="94" r="30" fill="#e86a2c"/><path d="M440 79l26 15-26 15z" fill="#fbf4e2"/>
+      <path d="M366 142h168" stroke="#e3cfa6" stroke-width="5"/><path d="M366 142h60" stroke="#e86a2c" stroke-width="5"/>
+      <!-- 老師 -->
+      <ellipse cx="208" cy="234" rx="9" ry="4" fill="#55361c"/><ellipse cx="234" cy="234" rx="9" ry="4" fill="#55361c"/>
+      <path d="M212 198l-3 32M228 198l3 32" fill="none"/>
+      <line x1="208" y1="138" x2="198" y2="170" stroke-width="11"/><line x1="208" y1="138" x2="198" y2="170" stroke="#fffdf6" stroke-width="5"/>
+      <path d="M198 202l38 0-6-42h-26z" fill="#e8c98e"/>
+      <path d="M203 164q2-36 17-40q15 4 17 40z" fill="#fffdf6"/>
+      <rect x="184" y="160" width="20" height="26" rx="2" fill="#e86a2c" transform="rotate(-10 194 173)"/>
+      <line x1="232" y1="138" x2="262" y2="118" stroke-width="11"/><line x1="232" y1="138" x2="262" y2="118" stroke="#fffdf6" stroke-width="5"/>
+      <path d="M266 116L338 66" fill="none"/><circle cx="340" cy="65" r="4" fill="#e86a2c"/>
+      <circle cx="265" cy="116" r="6" fill="#fbf4e2"/>
+      <circle cx="220" cy="106" r="18" fill="#fbf4e2"/>
+      <path d="M202 104q0-20 18-20t18 20q-8-10-22-7q-8 2-14 7z" fill="#55361c"/><circle cx="203" cy="90" r="7" fill="#55361c"/>
+      <circle cx="229" cy="107" r="2" fill="#55361c" stroke="none"/><path d="M225 115q4 3 8-1" fill="none" stroke-width="2.5"/>
+      <!-- 舉手的孩子 -->
+      <path d="M622 234q2-20 28-22q26 2 28 22z" fill="#e8c98e"/>
+      <line x1="640" y1="194" x2="634" y2="216" stroke-width="11"/><line x1="640" y1="194" x2="634" y2="216" stroke="#fffdf6" stroke-width="5"/>
+      <path d="M634 216q0-30 16-34q16 4 16 34z" fill="#fffdf6"/>
+      <path d="M637 196h26M636 206h28" fill="none" stroke-width="2.5"/>
+      <line x1="660" y1="192" x2="678" y2="152" stroke-width="11"/><line x1="660" y1="192" x2="678" y2="152" stroke="#fffdf6" stroke-width="5"/>
+      <circle cx="679" cy="148" r="6" fill="#fbf4e2"/>
+      <circle cx="650" cy="166" r="16" fill="#fbf4e2"/>
+      <path d="M634 164q0-17 16-17t16 17q-6-8-16-7q-10-1-16 7z" fill="#55361c"/>
+      <circle cx="642" cy="168" r="2" fill="#55361c" stroke="none"/><path d="M639 175q4 3 8 0" fill="none" stroke-width="2.5"/>
+      <!-- 戴帽子抱膝的孩子 -->
+      <path d="M752 234q-6-36 20-46q20 8 18 46z" fill="#2e6a3e"/>
+      <path d="M734 234q2-30 26-32l8 32z" fill="#e8c98e"/>
+      <line x1="772" y1="204" x2="748" y2="212" stroke-width="11"/><line x1="772" y1="204" x2="748" y2="212" stroke="#fffdf6" stroke-width="5"/>
+      <circle cx="772" cy="172" r="15" fill="#fbf4e2"/>
+      <path d="M757 168q1-16 17-16q14 2 14 16z" fill="#2e6a3e"/><path d="M758 167l-14 3" fill="none" stroke-width="4"/>
+      <circle cx="764" cy="175" r="2" fill="#55361c" stroke="none"/><path d="M761 181q4 3 8 0" fill="none" stroke-width="2.5"/>
+    </g>
+  </svg>
+</header>
+
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:18px max(5vw,16px) 56px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.bar input,.bar select{height:46px;border:2px solid var(--line);border-radius:12px;padding:0 14px;background:var(--card);font-size:16px}
+.bar input{flex:1 1 220px}
+.count{color:var(--mut);font-size:15px;margin-inline-start:auto}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.chip{border:2px solid var(--ink);background:var(--card);border-radius:999px;padding:6px 14px;font-size:15px;min-height:42px;font-weight:500}
+.chip b{font-weight:500;color:var(--mut);margin-inline-start:4px}
+.chip.on{background:var(--ink);color:var(--bg)}.chip.on b{color:var(--yel)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:20px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s}
+.card:hover{transform:rotate(-.6deg)}
+.th{position:relative;aspect-ratio:16/9;background:var(--brn);border:0;padding:0;display:block;width:100%;overflow:hidden}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th .play{position:absolute;inset:0;margin:auto;width:60px;height:60px;border-radius:50%;background:var(--org);border:3px solid var(--cream);display:grid;place-items:center}
+.web{width:100%;height:100%;display:grid;place-items:center;align-content:center;gap:10px;background:var(--yel);color:var(--brn);font-weight:700;padding:12px}
+.web img{width:48px;height:48px;border-radius:12px;background:#fff;padding:6px;object-fit:contain;border:2px solid var(--brn)}
+.web span{font-size:15px;overflow-wrap:anywhere;text-align:center}
+.kind{position:absolute;left:10px;top:10px;background:var(--grn);color:#fff;font-size:13px;border-radius:6px;padding:2px 8px}
+.bd{padding:14px 16px 8px;flex:1}
+.bd h3{margin:0 0 8px;font-size:17px;line-height:1.35}
+.bd p{margin:6px 0 0;color:var(--mut);font-size:14px;white-space:pre-wrap}
+.tg{display:flex;gap:6px;flex-wrap:wrap}
+.tg span{background:light-dark(#f3e2bb,#4a3826);color:var(--ink);border-radius:6px;padding:1px 9px;font-size:13px}
+.act{display:flex;gap:6px;padding:8px 12px 14px}
+.act button{flex:1;height:44px;border-radius:12px;border:2px solid var(--line);background:transparent;font-size:15px}
+.act .go{background:var(--org);border-color:var(--org);color:#fff;font-weight:700;flex:1.6}
+.act .del.sure{background:var(--brn);color:#fff;border-color:var(--brn)}
+.empty{grid-column:1/-1;text-align:center;padding:30px 16px 40px;border:3px dashed var(--line);border-radius:22px;color:var(--mut)}
+.empty svg{width:170px;height:180px;display:block;margin:0 auto 6px}
+.empty h2{font-size:26px;color:var(--ink);margin:0 0 8px;font-weight:900}
+.empty ol{display:inline-block;text-align:start;margin:10px 0 0;line-height:2}
+.foot{border-top:3px dashed var(--line);padding:18px 16px 26px;text-align:center;font-weight:700;color:var(--mut)}
+.foot span{font:600 22px Caveat,cursive;margin-inline-start:8px}
+</style>
+<main class="wrap">
+  <div class="bar">
+    <input id="q" type="search" placeholder="搜尋標題、備註、標籤" aria-label="搜尋">
+    <select id="sort" aria-label="排序"><option value="new">最新加入</option><option value="old">最早加入</option><option value="title">依標題</option></select>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="tags" id="tags"></div>
+  <div class="grid" id="grid"></div>
+</main>
+<footer class="foot">教學影片庫 ‧ 上課投影好幫手<span>have a nice class!</span></footer>
+
+<style>
+dialog{border:3px solid var(--brn);border-radius:20px;padding:0;width:min(560px,94vw);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(60,38,18,.55)}
+.dlg{padding:24px}
+.dlg h2{margin:0 0 16px;font-size:26px;font-weight:900}
+.f{display:block;margin-bottom:14px}
+.f>span{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.f input,.f textarea{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 14px;font-size:16px;background:var(--card)}
+.f textarea{min-height:70px;resize:vertical}
+.hint{font-size:13px;color:var(--mut);margin-top:4px}
+.tagbox{display:flex;flex-wrap:wrap;gap:6px;border:2px solid var(--line);border-radius:12px;padding:6px;background:var(--card)}
+.tagbox input{border:0;flex:1 1 140px;padding:6px 8px;background:transparent;outline:none}
+.tagbox .t{background:var(--grn);color:#fff;border-radius:8px;padding:3px 6px 3px 10px;display:flex;align-items:center;gap:4px;font-size:15px}
+.tagbox .t button{border:0;background:transparent;color:#fff;width:26px;height:26px;font-size:16px}
+.sug{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.sug button{border:1px dashed var(--mut);background:transparent;border-radius:8px;padding:4px 10px;font-size:14px;min-height:34px}
+.row{display:flex;gap:10px;justify-content:flex-end;margin-top:8px}
+.err{color:var(--org);font-size:14px;min-height:1.2em;font-weight:700}
+</style>
+<dialog id="dlg">
+  <form class="dlg" id="form">
+    <h2 id="dlgT">新增教學影片</h2>
+    <label class="f"><span>網址</span><input id="fUrl" type="url" required placeholder="https://"></label>
+    <div class="hint" id="fKind"></div>
+    <label class="f" style="margin-top:10px"><span>標題</span><input id="fTitle" placeholder="例如：光合作用動畫"></label>
+    <div class="f"><span>標籤</span>
+      <div class="tagbox" id="tagbox"><input id="fTag" placeholder="輸入後按 Enter" aria-label="新增標籤"></div>
+      <div class="hint">可輸入多個，用 Enter 或逗號分隔</div>
+      <div class="sug" id="sug"></div>
+    </div>
+    <label class="f"><span>備註（選填）</span><textarea id="fNote" placeholder="例如：從 2:10 開始播、搭配第三課"></textarea></label>
+    <div class="err" id="fErr"></div>
+    <div class="row"><button class="btn" type="button" id="cancel">取消</button><button class="btn o" type="submit">儲存</button></div>
+  </form>
+</dialog>
+
+<style>
+.steps{border:2px dashed var(--line);border-radius:12px;padding:10px 14px;margin:0 0 16px}
+.steps summary{font-weight:700;cursor:pointer;min-height:32px}
+.steps ol{padding-inline-start:22px;margin:8px 0;line-height:1.8;font-size:15px}
+.codehd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0 6px}
+.codehd .btn{height:40px;font-size:14px}
+#gs{width:100%;height:180px;font:12px/1.45 ui-monospace,Consolas,monospace;border:2px solid var(--line);border-radius:10px;padding:8px;background:var(--card);white-space:pre;overflow:auto}
+.okmsg{color:var(--grn)}
+</style>
+<dialog id="cdlg">
+  <form class="dlg" id="cform">
+    <h2>☁ 雲端同步</h2>
+    <p class="hint" style="margin:-8px 0 14px;font-size:15px">連上同一份 Google 試算表後，家裡和教室的電腦會看到同一份影片清單。每台電腦設定一次就好。</p>
+    <details class="steps"><summary>第一次使用：建立試算表（約 5 分鐘）</summary>
+      <ol>
+        <li>開一份新的 Google 試算表（網址列輸入 sheet.new），取名「教學影片庫」。</li>
+        <li>上方選單「擴充功能」→「Apps Script」，刪掉原本的內容，貼上下面的程式碼。</li>
+        <li>把第三行的「改成你的密碼」換成你自己的密碼，按儲存。</li>
+        <li>右上「部署」→「新增部署作業」→ 齒輪選「網頁應用程式」；執行身分選「我」，存取權選「所有人」，按「部署」。</li>
+        <li>第一次會要求授權：選你的帳號 →「進階」→「前往（不安全）」→「允許」。這是因為程式是你自己寫的、未經 Google 審核，屬正常現象。</li>
+        <li>複製「網頁應用程式網址」（結尾是 /exec），貼到下面，再輸入密碼。</li>
+      </ol>
+      <div class="codehd"><b>Apps Script 程式碼</b><button type="button" class="btn" id="copyCode">複製程式碼</button></div>
+      <textarea id="gs" readonly spellcheck="false">// ===== 教學影片庫 雲端同步程式 =====
+// 1. 把下面這行的密碼改成你自己的（網頁連線時要輸入一樣的密碼）
+const PASSWORD = '改成你的密碼';
+
+const SHEET_NAME = '影片';
+const HEAD = ['id', 'added', 'url', 'title', 'tags', 'note'];
+
+function sheet_() {
+  const ss = SpreadsheetApp.getActive();
+  return ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
+}
+function out_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+function safe_(s) {
+  s = String(s == null ? '' : s);
+  return /^[=+\-@]/.test(s) ? "'" + s : s;
+}
+
+// 讀取清單
+function doGet(e) {
+  if (!e.parameter.token || e.parameter.token !== PASSWORD) return out_({ ok: false, error: '密碼錯誤' });
+  const values = sheet_().getDataRange().getValues();
+  const items = values.slice(1).filter(function (r) { return r[2]; }).map(function (r) {
+    return {
+      id: String(r[0]), added: Number(r[1]) || 0, url: String(r[2]), title: String(r[3]),
+      tags: String(r[4]).split(/[,，、]/).map(function (s) { return s.trim(); }).filter(String),
+      note: String(r[5])
+    };
+  });
+  return out_({ ok: true, items: items });
+}
+
+// 儲存整份清單
+function doPost(e) {
+  const body = JSON.parse(e.postData.contents);
+  if (!body.token || body.token !== PASSWORD) return out_({ ok: false, error: '密碼錯誤' });
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const sh = sheet_();
+    const rows = [HEAD].concat((body.items || []).map(function (i) {
+      return [safe_(i.id), Number(i.added) || 0, safe_(i.url), safe_(i.title), safe_((i.tags || []).join(', ')), safe_(i.note)];
+    }));
+    sh.clearContents();
+    sh.getRange(1, 1, rows.length, HEAD.length).setValues(rows);
+    sh.setFrozenRows(1);
+    return out_({ ok: true, count: rows.length - 1 });
+  } finally {
+    lock.releaseLock();
+  }
+}
+</textarea>
+    </details>
+    <label class="f"><span>網頁應用程式網址</span><input id="cUrl" type="url" placeholder="https://script.google.com/macros/s/…/exec"></label>
+    <label class="f"><span>密碼</span><input id="cTok" type="password" autocomplete="off"></label>
+    <div class="err" id="cErr"></div>
+    <div class="row"><button class="btn" type="button" id="cOff">中斷連線</button><button class="btn" type="button" id="cCancel">關閉</button><button class="btn o" type="submit">連線並同步</button></div>
+  </form>
+</dialog>
+
+<style>
+.show{position:fixed;inset:0;background:#22170d;color:#fbf4e2;display:none;flex-direction:column;z-index:50}
+.show.on{display:flex}
+.sh{display:flex;align-items:center;gap:12px;padding:12px 18px;flex-wrap:wrap;border-bottom:3px dashed #4a3826}
+.sh h2{margin:0;font-size:clamp(22px,2.6vw,36px);line-height:1.15;flex:1 1 300px;font-weight:900}
+.sh .tg span{background:#3a2a1a;color:#f3c437;font-size:15px}
+.sb{height:48px;min-width:48px;border-radius:14px;border:2px solid #5a4330;background:#33241a;color:#fbf4e2;font-size:17px;padding:0 14px}
+.sb.y{background:var(--yel);color:var(--brn);border-color:var(--yel);font-weight:700;text-decoration:none;display:inline-flex;align-items:center}
+.stage{flex:1;display:grid;place-items:center;padding:12px 18px;min-height:0}
+.frame{width:100%;height:100%;max-width:calc((100vh - 160px) * 16 / 9);max-height:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;border:4px solid var(--yel)}
+.frame.web{max-width:none;aspect-ratio:auto;background:#fff}
+.frame iframe{width:100%;height:100%;border:0;display:block}
+.note{padding:0 18px 14px;color:#e8d6b8;font-size:clamp(16px,1.4vw,22px);text-align:center}
+.note:empty{display:none}
+.ctr{color:#c9b28f;font-size:15px}
+</style>
+<section class="show" id="show" aria-label="大螢幕展示">
+  <div class="sh">
+    <button class="sb" id="prev" aria-label="上一部">◀</button>
+    <button class="sb" id="next" aria-label="下一部">▶</button>
+    <span class="ctr" id="ctr"></span>
+    <h2 id="sTitle"></h2>
+    <div class="tg" id="sTags"></div>
+    <a class="sb y" id="sOpen" href="#" target="_blank" rel="noopener">在新分頁開啟</a>
+    <button class="sb" id="fs" aria-label="全螢幕">⛶</button>
+    <button class="sb" id="close" aria-label="關閉">✕</button>
+  </div>
+  <div class="stage"><div class="frame" id="frame"></div></div>
+  <div class="note" id="sNote"></div>
+</section>
+
+<script>
+{
+const KEY='teachvid.v1';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let items=[];
+try{items=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){items=[]}
+if(!Array.isArray(items))items=[];
+const localSave=()=>{try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){}};
+const save=()=>{localSave();queuePush()};
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+let active=null, sortBy='new', query='', editing=null, curTags=[], view=[], idx=0;
+const kidArt='<svg viewBox="0 0 200 210" aria-hidden="true"><use href="#kidArt"/></svg>';
+const playIco='<span class="play"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="#fbf4e2"/></svg></span>';
+
+function toSec(t){if(!t)return 0;if(/^\d+$/.test(t))return +t;const m=t.match(/(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?/);return m?(+(m[1]||0))*3600+(+(m[2]||0))*60+(+(m[3]||0)):0}
+function parse(raw){
+  let u;try{u=new URL(raw.trim())}catch(e){return null}
+  if(!/^https?:$/.test(u.protocol))return null;
+  const h=u.hostname.replace(/^www\.|^m\./,'');
+  let vid='',list=u.searchParams.get('list')||'';
+  if(h==='youtu.be')vid=u.pathname.slice(1).split('/')[0];
+  else if(h.endsWith('youtube.com')||h.endsWith('youtube-nocookie.com')){
+    vid=u.searchParams.get('v')||'';
+    const m=u.pathname.match(/^\/(shorts|embed|live|v)\/([\w-]{6,})/);if(m)vid=m[2];
+  }
+  if(vid&&!/^[\w-]{6,20}$/.test(vid))vid='';
+  const start=toSec(u.searchParams.get('t')||u.searchParams.get('start')||'');
+  return {url:u.href,host:h,yt:!!(vid||list),vid,list,start};
+}
+function embed(it){
+  const p=new URLSearchParams({autoplay:'1',rel:'0',modestbranding:'1'});
+  if(it.start)p.set('start',it.start);
+  if(it.list)p.set('list',it.list);
+  return 'https://www.youtube-nocookie.com/embed/'+(it.vid?encodeURIComponent(it.vid):'videoseries')+'?'+p;
+}
+const allTags=()=>{const m=new Map();items.forEach(i=>i.tags.forEach(t=>m.set(t,(m.get(t)||0)+1)));return [...m].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'zh-Hant'))};
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+
+function filtered(){
+  const q=query.toLowerCase();
+  let v=items.filter(i=>(!active||i.tags.includes(active))&&(!q||(i.title+' '+i.note+' '+i.tags.join(' ')+' '+i.url).toLowerCase().includes(q)));
+  if(sortBy==='new')v.sort((a,b)=>b.added-a.added);
+  else if(sortBy==='old')v.sort((a,b)=>a.added-b.added);
+  else v.sort((a,b)=>a.title.localeCompare(b.title,'zh-Hant'));
+  return v;
+}
+function thumb(it){
+  if(it.yt&&it.vid)return `<img src="https://i.ytimg.com/vi/${encodeURIComponent(it.vid)}/hqdefault.jpg" alt="" loading="lazy">${playIco}`;
+  if(it.yt)return `<div class="web"><span>YouTube 播放清單</span></div>${playIco}`;
+  return `<div class="web"><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(it.host)}&sz=128" alt=""><span>${esc(it.host)}</span></div>`;
+}
+function render(){
+  $('num').textContent=items.length;
+  const tags=allTags();
+  if(active&&!tags.some(t=>t[0]===active))active=null;
+  $('tags').innerHTML=items.length?`<button class="chip${active?'':' on'}" data-tag="">全部<b>${items.length}</b></button>`+tags.map(([t,n])=>`<button class="chip${t===active?' on':''}" data-tag="${esc(t)}">${esc(t)}<b>${n}</b></button>`).join(''):'';
+  view=filtered();
+  $('count').textContent=items.length?`顯示 ${view.length} / ${items.length} 筆`:'';
+  if(!items.length){$('grid').innerHTML=`<div class="empty">${kidArt}<h2>還沒有影片</h2><div>把網址貼到上方欄位就能開始收藏：</div><ol><li>貼上 YouTube 影片、Shorts、播放清單或任何網頁網址</li><li>加上標籤，例如「國語」「三年級」「自然-植物」</li><li>上課時點「展示」，全螢幕投影</li></ol></div>`;return}
+  if(!view.length){$('grid').innerHTML=`<div class="empty">${kidArt}<h2>找不到符合的項目</h2>換個關鍵字或標籤試試看。</div>`;return}
+  $('grid').innerHTML=view.map((it,i)=>`<article class="card">
+    <button class="th" data-show="${i}" aria-label="展示 ${esc(it.title)}">${thumb(it)}<span class="kind">${it.yt?'YouTube':'網頁'}${it.start?' · '+fmt(it.start)+' 起':''}</span></button>
+    <div class="bd"><h3>${esc(it.title)}</h3><div class="tg">${it.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>${it.note?`<p>${esc(it.note)}</p>`:''}</div>
+    <div class="act"><button class="go" data-show="${i}">展示</button><button data-edit="${esc(it.id)}">編輯</button><button class="del" data-del="${esc(it.id)}">刪除</button></div>
+  </article>`).join('');
+}
+
+/* ---------- 新增 / 編輯 ---------- */
+function drawTags(){
+  const box=$('tagbox'),inp=$('fTag');
+  box.querySelectorAll('.t').forEach(n=>n.remove());
+  curTags.forEach((t,i)=>{const s=document.createElement('span');s.className='t';s.textContent=t;const b=document.createElement('button');b.type='button';b.textContent='×';b.setAttribute('aria-label','移除 '+t);b.onclick=()=>{curTags.splice(i,1);drawTags()};s.append(b);box.insertBefore(s,inp)});
+  $('sug').innerHTML=allTags().filter(([t])=>!curTags.includes(t)).slice(0,14).map(([t])=>`<button type="button" data-add="${esc(t)}">＋ ${esc(t)}</button>`).join('');
+}
+function addTag(v){v.split(/[,，、]/).map(s=>s.trim()).filter(Boolean).forEach(t=>{if(!curTags.includes(t))curTags.push(t.slice(0,30))});drawTags()}
+function kindHint(){const p=parse($('fUrl').value);$('fKind').textContent=!$('fUrl').value?'':!p?'網址格式不正確':p.yt?('✓ YouTube '+(p.vid?'影片':'播放清單')+(p.start?`，從 ${fmt(p.start)} 開始播放`:'')):'✓ 一般網頁（若網站禁止嵌入，展示時可改用「在新分頁開啟」）'}
+async function autoTitle(){
+  const p=parse($('fUrl').value);if(!p||$('fTitle').value)return;
+  if(!p.yt){$('fTitle').placeholder=p.host;return}
+  try{const r=await fetch('https://noembed.com/embed?url='+encodeURIComponent(p.url));const j=await r.json();if(j.title&&!$('fTitle').value)$('fTitle').value=j.title}catch(e){}
+}
+function openDlg(it,url){
+  editing=it||null;
+  $('dlgT').textContent=it?'編輯':'新增教學影片';
+  $('fUrl').value=it?it.url:(url||'');$('fTitle').value=it?it.title:'';$('fNote').value=it?it.note:'';$('fTag').value='';$('fErr').textContent='';
+  curTags=it?[...it.tags]:(active?[active]:[]);
+  drawTags();kindHint();$('dlg').showModal();
+  if(!it&&url){autoTitle();$('fTag').focus()}else $('fUrl').focus();
+}
+$('quick').addEventListener('submit',e=>{e.preventDefault();openDlg(null,$('qurl').value.trim());$('qurl').value=''});
+$('fUrl').addEventListener('input',kindHint);
+$('fUrl').addEventListener('change',autoTitle);
+$('fTag').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===','||e.key==='，')&&!e.isComposing){e.preventDefault();addTag(e.target.value);e.target.value=''}else if(e.key==='Backspace'&&!e.target.value&&curTags.length){curTags.pop();drawTags()}});
+$('fTag').addEventListener('blur',e=>{if(e.target.value.trim()){addTag(e.target.value);e.target.value=''}});
+$('sug').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b)addTag(b.dataset.add)});
+$('cancel').onclick=()=>$('dlg').close();
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  if($('fTag').value.trim()){addTag($('fTag').value);$('fTag').value=''}
+  const p=parse($('fUrl').value);if(!p){$('fErr').textContent='請輸入正確的網址（以 http:// 或 https:// 開頭）';return}
+  const dup=items.find(i=>i.url===p.url&&i!==editing);if(dup){$('fErr').textContent='這個網址已經收藏過了：'+dup.title;return}
+  const data={...p,title:$('fTitle').value.trim()||p.host,tags:curTags,note:$('fNote').value.trim()};
+  if(editing)Object.assign(editing,data);else items.push({id:newId(),added:Date.now(),...data});
+  save();render();$('dlg').close();
+});
+
+/* ---------- 卡片 / 篩選 ---------- */
+$('tags').addEventListener('click',e=>{const b=e.target.closest('[data-tag]');if(!b)return;active=b.dataset.tag||null;render()});
+$('q').addEventListener('input',e=>{query=e.target.value.trim();render()});
+$('sort').addEventListener('change',e=>{sortBy=e.target.value;render()});
+$('grid').addEventListener('click',e=>{
+  const s=e.target.closest('[data-show]');if(s){present(+s.dataset.show);return}
+  const ed=e.target.closest('[data-edit]');if(ed){openDlg(items.find(i=>i.id===ed.dataset.edit));return}
+  const d=e.target.closest('[data-del]');
+  if(d){if(!d.classList.contains('sure')){d.classList.add('sure');d.textContent='確定？';setTimeout(()=>{if(d.isConnected){d.classList.remove('sure');d.textContent='刪除'}},3000);return}
+    items=items.filter(i=>i.id!==d.dataset.del);save();render()}
+});
+
+/* ---------- 大螢幕展示 ---------- */
+function load(){
+  const it=view[idx];if(!it)return;
+  $('ctr').textContent=`${idx+1} / ${view.length}`;
+  $('sTitle').textContent=it.title;
+  $('sTags').innerHTML=it.tags.map(t=>`<span>${esc(t)}</span>`).join('');
+  $('sNote').textContent=it.note||(it.yt?'':'若畫面空白，代表該網站不允許嵌入，請按右上「在新分頁開啟」。');
+  $('sOpen').href=it.url;
+  const f=$('frame');f.className='frame'+(it.yt?'':' web');f.innerHTML='';
+  const ifr=document.createElement('iframe');
+  ifr.src=it.yt?embed(it):it.url;
+  ifr.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+  ifr.allowFullscreen=true;ifr.referrerPolicy='strict-origin-when-cross-origin';ifr.title=it.title;
+  f.append(ifr);
+  $('prev').disabled=view.length<2;$('next').disabled=view.length<2;
+}
+function present(i){idx=i;$('show').classList.add('on');document.body.style.overflow='hidden';load();goFs()}
+function goFs(){const el=$('show');if(!document.fullscreenElement&&el.requestFullscreen)el.requestFullscreen().catch(()=>{})}
+function closeShow(){$('show').classList.remove('on');$('frame').innerHTML='';document.body.style.overflow='';if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
+const step=d=>{if(view.length<2)return;idx=(idx+d+view.length)%view.length;load()};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('close').onclick=closeShow;$('fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():goFs();
+document.addEventListener('keydown',e=>{
+  if(!$('show').classList.contains('on'))return;
+  if(e.key==='ArrowRight'||e.key==='PageDown')step(1);
+  else if(e.key==='ArrowLeft'||e.key==='PageUp')step(-1);
+  else if(e.key==='Escape'&&!document.fullscreenElement)closeShow();
+});
+
+/* ---------- 備份 ---------- */
+$('exp').onclick=()=>{
+  const d=new Date(),n=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(items,null,1)],{type:'application/json'}));a.download=`教學影片庫備份-${n}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+$('impBtn').onclick=()=>$('imp').click();
+$('imp').addEventListener('change',async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{const arr=JSON.parse(await f.text());if(!Array.isArray(arr))throw 0;let n=0;
+    arr.forEach(x=>{const p=x&&parse(x.url||'');if(!p||items.some(i=>i.url===p.url))return;items.push({id:newId(),added:+x.added||Date.now(),...p,title:String(x.title||p.host).slice(0,200),tags:Array.isArray(x.tags)?x.tags.map(String):[],note:String(x.note||'')});n++});
+    save();render();alert(`已匯入 ${n} 筆（重複的網址會略過）`);
+  }catch(err){alert('檔案格式不正確，請選擇本網頁匯出的備份檔。')}
+  e.target.value='';
+});
+
+/* ---------- 雲端同步（Google 試算表） ---------- */
+const CKEY='teachvid.cloud',DKEY='teachvid.dirty';
+let cloud=null;try{cloud=JSON.parse(localStorage.getItem(CKEY)||'null')}catch(e){}
+const setDirty=v=>{try{v?localStorage.setItem(DKEY,'1'):localStorage.removeItem(DKEY)}catch(e){}};
+const isDirty=()=>{try{return localStorage.getItem(DKEY)==='1'}catch(e){return false}};
+const hhmm=()=>{const d=new Date();return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')};
+function status(t,c){const s=$('sync');s.textContent=t;s.className='sync '+(c||'')}
+function fromCloud(arr){return (Array.isArray(arr)?arr:[]).map(x=>{const p=x&&parse(String(x.url||''));if(!p)return null;return {id:String(x.id||'')||newId(),added:+x.added||Date.now(),...p,title:String(x.title||p.host),tags:Array.isArray(x.tags)?x.tags.map(String).filter(Boolean):[],note:String(x.note||'')}}).filter(Boolean)}
+const toCloud=()=>items.map(i=>({id:i.id,added:i.added,url:i.url,title:i.title,tags:i.tags,note:i.note}));
+async function api(c,body){
+  const r=body?await fetch(c.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({token:c.token,...body})})
+    :await fetch(c.url+(c.url.includes('?')?'&':'?')+'token='+encodeURIComponent(c.token));
+  let j;try{j=await r.json()}catch(e){throw new Error('網址不正確，或部署時「存取權」沒有選「所有人」')}
+  if(!j.ok)throw new Error(j.error||'連線失敗');return j;
+}
+const busy=()=>$('show').classList.contains('on')||$('dlg').open;
+async function pull(){if(!cloud||busy())return;status('同步中…','wait');try{const j=await api(cloud);if(isDirty()||busy())return;items=fromCloud(j.items);localSave();render();status('☁ 已同步 '+hhmm(),'ok')}catch(e){status('⚠ 讀取雲端失敗，先顯示本機資料','bad')}}
+let timer=null;
+function queuePush(){if(!cloud)return;setDirty(true);status('等待上傳…','wait');clearTimeout(timer);timer=setTimeout(push,800)}
+async function push(){if(!cloud)return;status('上傳中…','wait');try{await api(cloud,{items:toCloud()});setDirty(false);status('☁ 已同步 '+hhmm(),'ok')}catch(e){status('⚠ 上傳失敗，已先存在本機，稍後自動重試','bad')}}
+const sync=()=>cloud&&(isDirty()?push():pull());
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')sync()});
+window.addEventListener('online',sync);
+setInterval(()=>{if(isDirty())push()},60000);
+
+$('cloudBtn').onclick=()=>{$('cUrl').value=cloud?cloud.url:'';$('cTok').value=cloud?cloud.token:'';$('cErr').textContent='';$('cErr').className='err';$('cOff').hidden=!cloud;$('cdlg').showModal()};
+$('cCancel').onclick=()=>$('cdlg').close();
+$('copyCode').onclick=async()=>{const t=$('gs');try{await navigator.clipboard.writeText(t.value)}catch(e){t.select();document.execCommand('copy')}$('copyCode').textContent='已複製 ✓';setTimeout(()=>$('copyCode').textContent='複製程式碼',2000)};
+$('cOff').onclick=()=>{cloud=null;try{localStorage.removeItem(CKEY)}catch(e){}setDirty(false);status('');$('cdlg').close()};
+$('cform').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const c={url:$('cUrl').value.trim(),token:$('cTok').value};
+  const msg=(t,ok)=>{$('cErr').textContent=t;$('cErr').className='err'+(ok?' okmsg':'')};
+  if(!/^https:\/\/script\.google(usercontent)?\.com\//.test(c.url)){msg('網址應該是 https://script.google.com/macros/s/…/exec');return}
+  if(!c.token){msg('請輸入密碼');return}
+  msg('連線中…',true);
+  try{
+    const remote=fromCloud((await api(c)).items);
+    const urls=new Set(remote.map(i=>i.url));
+    const extra=items.filter(i=>!urls.has(i.url));
+    items=remote.concat(extra);
+    cloud=c;try{localStorage.setItem(CKEY,JSON.stringify(c))}catch(e){}
+    localSave();render();
+    if(extra.length){setDirty(true);await push()}else{setDirty(false);status('☁ 已同步 '+hhmm(),'ok')}
+    msg(`連線成功！雲端 ${remote.length} 筆${extra.length?`，並上傳本機 ${extra.length} 筆`:''}。`,true);
+    setTimeout(()=>$('cdlg').close(),1500);
+  }catch(err){msg(err.message)}
+});
+
+render();
+sync();
+}
+</script>
+</body>
+</html>
