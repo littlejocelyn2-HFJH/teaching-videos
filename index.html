@@ -15,9 +15,10 @@
    LAYOUT: 黃色海報頭（大標、貼網址欄、插畫場景）→ 奶油色卡片牆 → 虛線頁尾 */
 :root{color-scheme:light dark;
   --yel:#f3c437;--brn:#55361c;--org:#e86a2c;--grn:#2e6a3e;--tan:#e8c98e;--cream:#fbf4e2;
-  --ink:light-dark(#55361c,#f3e6cf);--bg:light-dark(#fbf4e2,#211810);--card:light-dark(#fffdf6,#2e2217);
-  --line:light-dark(#e3cfa6,#4a3826);--mut:light-dark(#86684a,#c9b28f)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+  --ink:#55361c;--bg:#fbf4e2;--card:#fffdf6;--line:#e3cfa6;--mut:#86684a;--chipbg:#f3e2bb}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ink:#f3e6cf;--bg:#211810;--card:#2e2217;--line:#4a3826;--mut:#c9b28f;--chipbg:#4a3826}}
+:root[data-theme=dark]{color-scheme:dark;--ink:#f3e6cf;--bg:#211810;--card:#2e2217;--line:#4a3826;--mut:#c9b28f;--chipbg:#4a3826}
+:root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
 button,input,textarea,select{font:inherit;color:inherit}
@@ -168,7 +169,7 @@ h1 .c{background:var(--org);color:var(--cream);border-radius:50%;width:1.12em;he
 .bd h3{margin:0 0 8px;font-size:17px;line-height:1.35}
 .bd p{margin:6px 0 0;color:var(--mut);font-size:14px;white-space:pre-wrap}
 .tg{display:flex;gap:6px;flex-wrap:wrap}
-.tg span{background:light-dark(#f3e2bb,#4a3826);color:var(--ink);border-radius:6px;padding:1px 9px;font-size:13px}
+.tg span{background:var(--chipbg);color:var(--ink);border-radius:6px;padding:1px 9px;font-size:13px}
 .act{display:flex;gap:6px;padding:8px 12px 14px}
 .act button{flex:1;height:44px;border-radius:12px;border:2px solid var(--line);background:transparent;font-size:15px}
 .act .go{background:var(--org);border-color:var(--org);color:#fff;font-weight:700;flex:1.6}
