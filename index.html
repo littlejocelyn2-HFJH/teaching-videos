@@ -236,6 +236,10 @@ dialog::backdrop{background:rgba(60,38,18,.55)}
 .codehd .btn{height:40px;font-size:14px}
 #gs{width:100%;height:180px;font:12px/1.45 ui-monospace,Consolas,monospace;border:2px solid var(--line);border-radius:10px;padding:8px;background:var(--card);white-space:pre;overflow:auto}
 .okmsg{color:var(--grn)}
+.row{flex-wrap:wrap}
+.qrbox{text-align:center;border:2px dashed var(--line);border-radius:14px;padding:14px;margin:6px 0 10px}
+#qr{display:inline-block;background:#fff;padding:12px;border-radius:10px;margin:10px 0 4px}
+#qr img,#qr canvas{display:block;width:220px;height:220px}
 </style>
 <dialog id="cdlg">
   <form class="dlg" id="cform">
@@ -308,7 +312,12 @@ function doPost(e) {
     <label class="f"><span>網頁應用程式網址</span><input id="cUrl" type="url" placeholder="https://script.google.com/macros/s/…/exec"></label>
     <label class="f"><span>密碼</span><input id="cTok" type="password" autocomplete="off"></label>
     <div class="err" id="cErr"></div>
-    <div class="row"><button class="btn" type="button" id="cOff">中斷連線</button><button class="btn" type="button" id="cCancel">關閉</button><button class="btn o" type="submit">連線並同步</button></div>
+    <div class="qrbox" id="qrbox" hidden>
+      <b>用另一台裝置（例如學校 iPad）的相機掃描：</b>
+      <div id="qr"></div>
+      <div class="hint">掃描後網址會自動填好，只要再輸入密碼。QR Code 裡沒有密碼。</div>
+    </div>
+    <div class="row"><button class="btn" type="button" id="cQr">📱 產生 QR Code 給其他裝置</button><button class="btn" type="button" id="cOff">中斷連線</button><button class="btn" type="button" id="cCancel">關閉</button><button class="btn o" type="submit">連線並同步</button></div>
   </form>
 </dialog>
 
@@ -531,8 +540,28 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 window.addEventListener('online',sync);
 setInterval(()=>{if(isDirty())push()},60000);
 
-$('cloudBtn').onclick=()=>{$('cUrl').value=cloud?cloud.url:'';$('cTok').value=cloud?cloud.token:'';$('cErr').textContent='';$('cErr').className='err';$('cOff').hidden=!cloud;$('cdlg').showModal()};
+const openCloud=(pre)=>{$('qrbox').hidden=true;$('cUrl').value=pre||(cloud?cloud.url:'');$('cTok').value=cloud?cloud.token:'';$('cErr').textContent='';$('cErr').className='err';$('cOff').hidden=!cloud;$('cQr').hidden=!cloud;$('cdlg').showModal();if(pre)$('cTok').focus()};
+$('cloudBtn').onclick=()=>openCloud();
 $('cCancel').onclick=()=>$('cdlg').close();
+/* QR Code：把同步網址帶到另一台裝置（不含密碼） */
+const SITE=location.origin+location.pathname;
+let qrLib=null;
+const loadQr=()=>qrLib||(qrLib=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';sc.onload=ok;sc.onerror=no;document.head.append(sc)}));
+$('cQr').onclick=async()=>{
+  const u=$('cUrl').value.trim()||(cloud&&cloud.url)||'';
+  if(!/^https:\/\/script\.google\.com\//.test(u)){$('cErr').textContent='先連線成功，才能產生 QR Code';return}
+  const link=SITE+'#sync='+encodeURIComponent(u);
+  try{await loadQr();$('qr').innerHTML='';new QRCode($('qr'),{text:link,width:440,height:440,correctLevel:QRCode.CorrectLevel.L});$('qrbox').hidden=false;$('qrbox').scrollIntoView({block:'center'})}
+  catch(e){$('cErr').textContent='QR Code 載入失敗，請確認有連上網路'}
+};
+function fromHash(){
+  const m=location.hash.match(/^#sync=(.+)$/);if(!m)return;
+  let u='';try{u=decodeURIComponent(m[1])}catch(e){}
+  try{history.replaceState(null,'',SITE)}catch(e){location.hash=''}
+  if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u))return;
+  if(cloud&&cloud.url===u){status('☁ 這台已經同步過了','ok');return}
+  openCloud(u);$('cErr').className='err okmsg';$('cErr').textContent='網址已自動填好，輸入密碼後按「連線並同步」。';
+}
 $('copyCode').onclick=async()=>{const t=$('gs');try{await navigator.clipboard.writeText(t.value)}catch(e){t.select();document.execCommand('copy')}$('copyCode').textContent='已複製 ✓';setTimeout(()=>$('copyCode').textContent='複製程式碼',2000)};
 $('cOff').onclick=()=>{cloud=null;try{localStorage.removeItem(CKEY)}catch(e){}setDirty(false);status('');$('cdlg').close()};
 $('cform').addEventListener('submit',async e=>{
@@ -557,6 +586,8 @@ $('cform').addEventListener('submit',async e=>{
 
 render();
 sync();
+fromHash();
+window.addEventListener('hashchange',fromHash);
 }
 </script>
 </body>
