@@ -353,10 +353,10 @@ function doPost(e) {
 </section>
 
 <script>
-{
+(function(){
 const KEY='teachvid.v1';
 const $=id=>document.getElementById(id);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let items=[];
 try{items=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){items=[]}
 if(!Array.isArray(items))items=[];
@@ -592,7 +592,7 @@ render();
 sync();
 fromHash();
 window.addEventListener('hashchange',fromHash);
-}
+})();
 </script>
 </body>
 </html>
