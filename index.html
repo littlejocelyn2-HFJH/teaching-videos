@@ -309,7 +309,7 @@ function doPost(e) {
 }
 </textarea>
     </details>
-    <label class="f"><span>網頁應用程式網址</span><input id="cUrl" type="url" placeholder="https://script.google.com/macros/s/…/exec"></label>
+    <label class="f"><span>網頁應用程式網址</span><input id="cUrl" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec"></label>
     <label class="f"><span>密碼</span><input id="cTok" type="password" autocomplete="off"></label>
     <div class="err" id="cErr"></div>
     <div class="qrbox" id="qrbox" hidden>
@@ -566,7 +566,11 @@ $('copyCode').onclick=async()=>{const t=$('gs');try{await navigator.clipboard.wr
 $('cOff').onclick=()=>{cloud=null;try{localStorage.removeItem(CKEY)}catch(e){}setDirty(false);status('');$('cdlg').close()};
 $('cform').addEventListener('submit',async e=>{
   e.preventDefault();
-  const c={url:$('cUrl').value.trim(),token:$('cTok').value};
+  let raw=$('cUrl').value.trim();
+  const sm=raw.match(/#sync=([^\s]+)/);if(sm){try{raw=decodeURIComponent(sm[1])}catch(e){}}
+  const em=raw.match(/https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec/);if(em)raw=em[0];
+  $('cUrl').value=raw;
+  const c={url:raw,token:$('cTok').value};
   const msg=(t,ok)=>{$('cErr').textContent=t;$('cErr').className='err'+(ok?' okmsg':'')};
   if(!/^https:\/\/script\.google(usercontent)?\.com\//.test(c.url)){msg('網址應該是 https://script.google.com/macros/s/…/exec');return}
   if(!c.token){msg('請輸入密碼');return}
