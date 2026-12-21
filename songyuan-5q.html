@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>與宋元思書・課堂五問</title>
+<title>與宋元思書・課堂十問</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
@@ -23,8 +23,8 @@ button:focus-visible{outline:3px solid #1d5fd6;outline-offset:2px}
 
 .top{display:flex;align-items:center;gap:16px;padding:12px clamp(16px,3vw,32px);border-bottom:4px solid var(--ink);box-shadow:0 6px 0 var(--mus);background:var(--paper);flex-wrap:wrap}
 .top h1{margin:0;font-size:clamp(20px,2.4vw,28px);font-weight:900}
-.dots{display:flex;gap:8px;margin-inline-start:auto}
-.dot{width:40px;height:40px;border-radius:50%;border:3px solid var(--green);background:var(--paper);font-weight:900;color:var(--green);font-size:17px}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-inline-start:auto}
+.dot{width:36px;height:36px;border-radius:50%;border:3px solid var(--green);background:var(--paper);font-weight:900;color:var(--green);font-size:17px}
 .dot.now{background:var(--mus);border-color:var(--ink);color:var(--ink)}
 .dot.done{background:var(--green);color:#fff}
 .timer{display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:999px;padding:6px 8px 6px 16px}
@@ -61,8 +61,9 @@ button:focus-visible{outline:3px solid #1d5fd6;outline-offset:2px}
 
 .sum h2{font-size:clamp(34px,4.6vw,56px);margin:0 0 6px;font-weight:900}
 .sum>p{font-size:clamp(18px,2vw,24px);color:var(--soft);font-weight:700;margin:0 0 20px}
-.sumlist{display:grid;gap:12px}
-.sumrow{display:grid;grid-template-columns:auto auto 1fr;gap:16px;align-items:center;background:var(--paper);border:3px solid var(--line);border-radius:14px;padding:12px 18px;font-size:clamp(18px,2vw,24px);font-weight:700}
+.sumlist{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+@media (max-width:900px){.sumlist{grid-template-columns:1fr}}
+.sumrow{display:grid;grid-template-columns:auto auto 1fr;gap:14px;align-items:center;background:var(--paper);border:3px solid var(--line);border-radius:14px;padding:10px 16px;font-size:clamp(17px,1.8vw,22px);font-weight:700}
 .sumrow .n{color:var(--green);font-weight:900}
 .sumrow .a{background:var(--green);color:#fff;border-radius:10px;padding:2px 14px;font-weight:900;font-size:1.2em}
 
@@ -86,7 +87,7 @@ button:focus-visible{outline:3px solid #1d5fd6;outline-offset:2px}
 <body>
 <div class="app">
   <header class="top">
-    <h1 class="serif">與宋元思書・課堂五問</h1>
+    <h1 class="serif">與宋元思書・課堂十問</h1>
     <div class="dots" id="dots"></div>
     <div class="timer off" id="timer"><span>⏱</span><span class="t" id="tt">0:30</span><button type="button" id="tgo">開始</button><button type="button" class="ghost" id="trs">重設</button></div>
   </header>
@@ -130,12 +131,29 @@ button:focus-visible{outline:3px solid #1d5fd6;outline-offset:2px}
      why:"先寫「異水」（水皆縹碧……猛浪若奔），再寫「奇山」（夾岸高山……有時見日）。總說是「山、水」，分寫卻是<em>先水後山</em>。"},
     {kind:"文體",stem:'題目<q>與宋元思書</q>的<q>書</q>，代表這篇文章是什麼？',
      opts:["遊記","日記","奏章","書信"],ans:3,
-     why:"「書」就是<em>書信</em>。這是吳均寫給朋友宋元思的信，課文是信中描寫山水的一段。"}
+     why:"「書」就是<em>書信</em>。這是吳均寫給朋友宋元思的信，課文是信中描寫山水的一段。"},
+    {kind:"字詞",stem:'<q>負勢競上，互相軒邈</q>的<q>軒邈</q>是什麼意思？',
+     opts:["互相遮蔽","互相比高、比遠","互相呼應","互相倒映"],ans:1,
+     why:"「軒」是<em>高</em>，「邈」是<em>遠</em>。兩岸的山憑著地勢往上長，好像在互相比誰更高、更遠。"},
+    {kind:"修辭",stem:'<q>泉水激石，泠泠作響；好鳥相鳴，嚶嚶成韻</q>中的<q>泠泠</q><q>嚶嚶</q>用了哪一種修辭？',
+     opts:["譬喻","設問","類疊（疊字）","誇飾"],ans:2,
+     why:"「泠泠」形容泉水聲、「嚶嚶」形容鳥叫聲，同一個字重複使用，是<em>類疊中的疊字</em>，讓聲音更有節奏感。"},
+    {kind:"修辭",stem:'<q>水皆縹碧，千丈見底</q>的<q>千丈見底</q>用了哪一種修辭？',
+     opts:["誇飾","擬人","譬喻","設問"],ans:0,
+     why:"水深「千丈」還看得見底，是<em>故意誇大</em>，用來強調水非常清澈，這是誇飾。"},
+    {kind:"字詞",stem:'<q>從流飄蕩，任意東西</q>的<q>東西</q>是什麼意思？',
+     opts:["各種物品","東邊和西邊的山","去買東西","向東或向西，隨意漂流"],ans:3,
+     why:"這裡的「東西」是<em>方向</em>：船隨著水流漂蕩，任憑它向東或向西，寫出作者悠閒自在的心情。"},
+    {kind:"文體",stem:'本文多用四字句，而且句子兩兩相對、講究對仗，這種文體稱為？',
+     opts:["白話文","駢文","古詩","詞"],ans:1,
+     why:"四字、六字句為主，兩兩相對，例如「泉水激石，泠泠作響；好鳥相鳴，嚶嚶成韻」，這是<em>駢文</em>的特色。"}
   ];
+  var N=Q.length;
+  function fill(){return Q.map(function(){return false})}
   var L="ABCD";
   var stage=document.getElementById("stage"),prev=document.getElementById("prev"),next=document.getElementById("next"),rev=document.getElementById("rev");
   var dotsBox=document.getElementById("dots"),dots=[];
-  var screen=-1,shown=[false,false,false,false,false];
+  var screen=-1,shown=fill();
 
   Q.forEach(function(q,i){var d=document.createElement("button");d.type="button";d.className="dot";d.textContent=i+1;d.setAttribute("aria-label","第 "+(i+1)+" 題");d.onclick=function(){go(i)};dotsBox.appendChild(d);dots.push(d)});
 
@@ -148,13 +166,13 @@ button:focus-visible{outline:3px solid #1d5fd6;outline-offset:2px}
   function reset(){stop();remain=TOTAL;rt()}
   function beep(){try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();[0,.3].forEach(function(o){var os=ac.createOscillator(),g=ac.createGain();os.frequency.value=880;g.gain.setValueAtTime(.0001,ac.currentTime+o);g.gain.exponentialRampToValueAtTime(.25,ac.currentTime+o+.03);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+o+.25);os.connect(g);g.connect(ac.destination);os.start(ac.currentTime+o);os.stop(ac.currentTime+o+.27)})}catch(e){}}
   function tick(){var n=Date.now();remain-=(n-last)/1000;last=n;if(remain<=0){remain=0;stop();beep();return}rt()}
-  function toggle(){if(screen<0||screen>4)return;if(tid!==null){stop();return}if(remain<=0)remain=TOTAL;last=Date.now();tid=setInterval(tick,200);rt()}
+  function toggle(){if(screen<0||screen>N-1)return;if(tid!==null){stop();return}if(remain<=0)remain=TOTAL;last=Date.now();tid=setInterval(tick,200);rt()}
   tgo.onclick=function(){toggle();this.blur()};
   document.getElementById("trs").onclick=function(){reset();this.blur()};
 
   function cover(){
     return '<section class="cover"><div>'+
-      '<h2 class="serif">課堂<span>五問</span></h2>'+
+      '<h2 class="serif">課堂<span>十問</span></h2>'+
       '<p>《與宋元思書》・南朝梁　吳均</p>'+
       '<p>每題四個選項，想好後用手指比出答案：</p>'+
       '<div class="rule">一根手指 = A　兩根 = B　三根 = C　四根 = D</div>'+
@@ -185,17 +203,17 @@ button:focus-visible{outline:3px solid #1d5fd6;outline-offset:2px}
   }
   function render(){
     if(screen<0){stage.innerHTML=cover();prev.hidden=true;rev.hidden=true;next.textContent="開始 →";tbox.classList.add("off")}
-    else if(screen>4){stage.innerHTML=sum();prev.hidden=false;prev.textContent="← 第 5 題";rev.hidden=true;next.textContent="回到封面";tbox.classList.add("off")}
-    else{stage.innerHTML=qhtml(screen);prev.hidden=false;prev.textContent=screen===0?"← 封面":"← 上一題";rev.hidden=false;rev.textContent=shown[screen]?"隱藏答案":"揭示答案";next.textContent=screen===4?"答案總覽 →":"下一題 →";tbox.classList.remove("off")}
+    else if(screen>N-1){stage.innerHTML=sum();prev.hidden=false;prev.textContent="← 第 "+N+" 題";rev.hidden=true;next.textContent="回到封面";tbox.classList.add("off")}
+    else{stage.innerHTML=qhtml(screen);prev.hidden=false;prev.textContent=screen===0?"← 封面":"← 上一題";rev.hidden=false;rev.textContent=shown[screen]?"隱藏答案":"揭示答案";next.textContent=screen===N-1?"答案總覽 →":"下一題 →";tbox.classList.remove("off")}
     dots.forEach(function(d,i){d.className="dot"+(i===screen?" now":(shown[i]?" done":""))});
     rt();
   }
-  function go(n){if(n!==screen&&n>=0&&n<=4)reset();if(n<0||n>4)stop();screen=n;render();window.scrollTo(0,0)}
-  function step(){if(screen<0)return go(0);if(screen>4)return;if(!shown[screen]){shown[screen]=true;stop();render()}else go(screen+1)}
-  function back(){if(screen<0)return;if(screen>4)return go(4);if(shown[screen]){shown[screen]=false;render()}else go(screen-1)}
-  next.onclick=function(){this.blur();if(screen>4){shown=[false,false,false,false,false];go(-1)}else go(screen+1)};
-  prev.onclick=function(){this.blur();go(screen>4?4:screen-1)};
-  rev.onclick=function(){this.blur();if(screen<0||screen>4)return;shown[screen]=!shown[screen];if(shown[screen])stop();render()};
+  function go(n){if(n!==screen&&n>=0&&n<=N-1)reset();if(n<0||n>N-1)stop();screen=n;render();window.scrollTo(0,0)}
+  function step(){if(screen<0)return go(0);if(screen>N-1)return;if(!shown[screen]){shown[screen]=true;stop();render()}else go(screen+1)}
+  function back(){if(screen<0)return;if(screen>N-1)return go(N-1);if(shown[screen]){shown[screen]=false;render()}else go(screen-1)}
+  next.onclick=function(){this.blur();if(screen>N-1){shown=fill();go(-1)}else go(screen+1)};
+  prev.onclick=function(){this.blur();go(screen>N-1?N-1:screen-1)};
+  rev.onclick=function(){this.blur();if(screen<0||screen>N-1)return;shown[screen]=!shown[screen];if(shown[screen])stop();render()};
 
   var pass=document.getElementById("pass");
   function passT(v){pass.classList.toggle("on",v===undefined?!pass.classList.contains("on"):v)}
