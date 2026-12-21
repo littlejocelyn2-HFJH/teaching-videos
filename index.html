@@ -151,6 +151,8 @@ h1 .c{background:var(--org);color:var(--cream);border-radius:50%;width:1.12em;he
 .bar input,.bar select{height:46px;border:2px solid var(--line);border-radius:12px;padding:0 14px;background:var(--card);font-size:16px}
 .bar input{flex:1 1 220px}
 .count{color:var(--mut);font-size:15px;margin-inline-start:auto}
+.urlhint{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--yel);color:var(--brn);border:2px solid var(--brn);border-radius:12px;padding:10px 14px;margin:-4px 0 14px;font-weight:700}
+.urlhint .btn{height:40px}
 .tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
 .chip{border:2px solid var(--ink);background:var(--card);border-radius:999px;padding:6px 14px;font-size:15px;min-height:42px;font-weight:500}
 .chip b{font-weight:500;color:var(--mut);margin-inline-start:4px}
@@ -187,10 +189,11 @@ h1 .c{background:var(--org);color:var(--cream);border-radius:50%;width:1.12em;he
     <select id="sort" aria-label="排序"><option value="new">最新加入</option><option value="old">最早加入</option><option value="title">依標題</option></select>
     <span class="count" id="count"></span>
   </div>
+  <div class="urlhint" id="urlHint" hidden></div>
   <div class="tags" id="tags"></div>
   <div class="grid" id="grid"></div>
 </main>
-<footer class="foot">教學影片庫 ‧ 上課投影好幫手<span>have a nice class!</span><div style="font-size:12px;font-weight:500;margin-top:6px">版本 1214b</div></footer>
+<footer class="foot">教學影片庫 ‧ 上課投影好幫手<span>have a nice class!</span><div style="font-size:12px;font-weight:500;margin-top:6px">版本 1221</div></footer>
 
 <style>
 dialog{border:3px solid var(--brn);border-radius:20px;padding:0;width:min(560px,94vw);background:var(--bg);color:var(--ink)}
@@ -393,7 +396,9 @@ const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 
 function filtered(){
   const q=query.toLowerCase();
-  let v=items.filter(i=>(!active||i.tags.includes(active))&&(!q||(i.title+' '+i.note+' '+i.tags.join(' ')+' '+i.url).toLowerCase().includes(q)));
+  const qp=/^https?:\/\//i.test(query)?parse(query):null;
+  const hit=i=>qp?(i.url===qp.url||(qp.vid&&i.vid===qp.vid)):(i.title+' '+i.note+' '+i.tags.join(' ')+' '+i.url).toLowerCase().includes(q);
+  let v=items.filter(i=>(!active||i.tags.includes(active))&&(!q||hit(i)));
   if(sortBy==='new')v.sort((a,b)=>b.added-a.added);
   else if(sortBy==='old')v.sort((a,b)=>a.added-b.added);
   else v.sort((a,b)=>a.title.localeCompare(b.title,'zh-Hant'));
@@ -410,6 +415,7 @@ function render(){
   if(active&&!tags.some(t=>t[0]===active))active=null;
   $('tags').innerHTML=items.length?`<button class="chip${active?'':' on'}" data-tag="">全部<b>${items.length}</b></button>`+tags.map(([t,n])=>`<button class="chip${t===active?' on':''}" data-tag="${esc(t)}">${esc(t)}<b>${n}</b></button>`).join(''):'';
   view=filtered();
+  urlHint();
   $('count').textContent=items.length?`顯示 ${view.length} / ${items.length} 筆`:'';
   if(!items.length){$('grid').innerHTML=`<div class="empty">${kidArt}<h2>還沒有影片</h2><div>把網址貼到上方欄位就能開始收藏：</div><ol><li>貼上 YouTube 影片、Shorts、播放清單或任何網頁網址</li><li>加上標籤，例如「國語」「三年級」「自然-植物」</li><li>上課時點「展示」，全螢幕投影</li></ol></div>`;return}
   if(!view.length){$('grid').innerHTML=`<div class="empty">${kidArt}<h2>找不到符合的項目</h2>換個關鍵字或標籤試試看。</div>`;return}
@@ -462,6 +468,18 @@ $('form').addEventListener('submit',e=>{
 /* ---------- 卡片 / 篩選 ---------- */
 $('tags').addEventListener('click',e=>{const b=e.target.closest('[data-tag]');if(!b)return;active=b.dataset.tag||null;render()});
 $('q').addEventListener('input',e=>{query=e.target.value.trim();render()});
+function urlHint(){
+  const h=$('urlHint'),p=/^https?:\/\//i.test(query)?parse(query):null;
+  if(!p){h.hidden=true;h.innerHTML='';return}
+  const have=items.find(i=>i.url===p.url||(p.vid&&i.vid===p.vid));
+  h.hidden=false;
+  h.innerHTML=(have?'<span>這部影片已經收藏過了（就是下面這一部）。</span>':'<span>這是網址喔！搜尋欄是用來找已收藏的影片。</span>')
+    +(have?'':'<button class="btn o" type="button" id="hintAdd">＋ 新增到影片庫</button>')
+    +'<button class="btn" type="button" id="hintClr">✕ 清除搜尋，看全部</button>';
+  if(!have)$('hintAdd').onclick=()=>{const u=query;clearQ();openDlg(null,u)};
+  $('hintClr').onclick=clearQ;
+}
+function clearQ(){$('q').value='';query='';render()}
 $('sort').addEventListener('change',e=>{sortBy=e.target.value;render()});
 $('grid').addEventListener('click',e=>{
   const s=e.target.closest('[data-show]');if(s){present(+s.dataset.show);return}
