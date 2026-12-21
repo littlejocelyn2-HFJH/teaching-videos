@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>與宋元思書・課堂五問</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* 與挖空挑戰同一套色：奶油底、墨綠、芥末黃；投影用大字 */
+:root{--cream:#fff6e3;--paper:#fffdf6;--ink:#1f2f28;--soft:#43554c;--green:#4c6b5d;--gdark:#33503f;--gtint:#e3ece2;
+  --mus:#f0b429;--mdeep:#b97a06;--mtint:#fdeec4;--red:#bc2b1d;--line:#d8cdb2;--shadow:0 4px 0 rgba(31,47,40,.9)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--cream);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:3px solid #1d5fd6;outline-offset:2px}
+.serif{font-family:"Noto Serif TC","PingFang TC",serif}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.app{min-height:100vh;display:flex;flex-direction:column}
+
+.top{display:flex;align-items:center;gap:16px;padding:12px clamp(16px,3vw,32px);border-bottom:4px solid var(--ink);box-shadow:0 6px 0 var(--mus);background:var(--paper);flex-wrap:wrap}
+.top h1{margin:0;font-size:clamp(20px,2.4vw,28px);font-weight:900}
+.dots{display:flex;gap:8px;margin-inline-start:auto}
+.dot{width:40px;height:40px;border-radius:50%;border:3px solid var(--green);background:var(--paper);font-weight:900;color:var(--green);font-size:17px}
+.dot.now{background:var(--mus);border-color:var(--ink);color:var(--ink)}
+.dot.done{background:var(--green);color:#fff}
+.timer{display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:999px;padding:6px 8px 6px 16px}
+.timer .t{font-size:26px;font-weight:900;min-width:2.4em;text-align:center;font-variant-numeric:tabular-nums}
+.timer button{border:0;border-radius:999px;height:40px;padding:0 16px;font-weight:900;background:var(--mus);color:var(--ink)}
+.timer button.ghost{background:transparent;color:#fff;border:2px solid #fff}
+.timer.urgent .t{color:#ffb4a8}
+.timer.off{visibility:hidden}
+
+.stage{flex:1;padding:clamp(18px,3vw,40px) clamp(16px,4vw,56px);max-width:1280px;width:100%;margin:0 auto}
+.cover{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;min-height:60vh}
+.cover h2{font-size:clamp(44px,7vw,88px);line-height:1.05;margin:0 0 18px;font-weight:900}
+.cover h2 span{background:var(--mus);padding:0 .15em;border-radius:8px}
+.cover p{font-size:clamp(18px,2vw,24px);color:var(--soft);font-weight:700;margin:8px 0}
+.rule{display:inline-block;margin-top:14px;background:var(--gtint);border:3px solid var(--green);border-radius:14px;padding:12px 18px;font-size:clamp(17px,1.8vw,22px);font-weight:700}
+.cover svg{width:100%;height:auto}
+
+.qhead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.qno{background:var(--green);color:#fff;border:3px solid var(--ink);border-radius:999px;padding:4px 18px;font-weight:900;font-size:20px}
+.qkind{color:var(--mdeep);font-weight:900;font-size:20px}
+.stem{background:var(--paper);border:4px solid var(--ink);border-radius:20px;box-shadow:8px 8px 0 var(--mus);padding:clamp(18px,2.6vw,32px);font-size:clamp(26px,3.4vw,44px);line-height:1.45;font-weight:900;margin:0 0 22px}
+.stem q{quotes:"「" "」";color:var(--gdark)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.opt{display:flex;align-items:center;gap:16px;text-align:start;background:var(--paper);border:3px solid var(--line);border-radius:16px;padding:14px 18px;font-size:clamp(21px,2.5vw,32px);font-weight:700;line-height:1.35;min-height:76px;transition:opacity .25s,transform .25s}
+.opt b{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--mtint);border:3px solid var(--mdeep);font-size:24px}
+.opt.serif{font-weight:700}
+.revealed .opt{opacity:.38}
+.revealed .opt.ok{opacity:1;background:var(--gtint);border-color:var(--green);transform:scale(1.02)}
+.revealed .opt.ok b{background:var(--green);border-color:var(--ink);color:#fff}
+.why{margin-top:20px;border:3px dashed var(--line);border-radius:16px;padding:16px 20px;font-size:clamp(18px,2vw,26px);line-height:1.6;color:var(--soft);font-weight:700}
+.why.on{border:3px solid var(--green);background:var(--gtint);color:var(--ink)}
+.why .tag{display:inline-block;background:var(--green);color:#fff;border-radius:8px;padding:0 10px;margin-inline-end:10px;font-size:.85em}
+.why em{font-style:normal;color:var(--red)}
+
+.sum h2{font-size:clamp(34px,4.6vw,56px);margin:0 0 6px;font-weight:900}
+.sum>p{font-size:clamp(18px,2vw,24px);color:var(--soft);font-weight:700;margin:0 0 20px}
+.sumlist{display:grid;gap:12px}
+.sumrow{display:grid;grid-template-columns:auto auto 1fr;gap:16px;align-items:center;background:var(--paper);border:3px solid var(--line);border-radius:14px;padding:12px 18px;font-size:clamp(18px,2vw,24px);font-weight:700}
+.sumrow .n{color:var(--green);font-weight:900}
+.sumrow .a{background:var(--green);color:#fff;border-radius:10px;padding:2px 14px;font-weight:900;font-size:1.2em}
+
+.foot{display:flex;align-items:center;gap:12px;padding:12px clamp(16px,3vw,32px) 18px;flex-wrap:wrap}
+.btn{height:60px;border-radius:16px;border:3px solid var(--ink);box-shadow:var(--shadow);padding:0 26px;font-size:21px;font-weight:900;background:var(--paper)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(31,47,40,.9)}
+.btn.pri{background:var(--mus)}
+.btn.rev{background:var(--green);color:#fff}
+.btn.ghost{box-shadow:none;border-width:2px;height:50px;font-size:18px}
+.keys{color:var(--soft);font-size:15px;font-weight:700;margin:0 auto}
+
+.pass{position:fixed;inset:0;background:rgba(31,47,40,.6);display:none;align-items:center;justify-content:center;padding:20px;z-index:9}
+.pass.on{display:flex}
+.pass .box{background:var(--paper);border:4px solid var(--ink);border-radius:22px;max-width:1000px;width:100%;max-height:92vh;overflow:auto;padding:24px 30px}
+.pass h3{margin:0 0 8px;font-size:26px;font-weight:900}
+.pass p{font-size:clamp(22px,2.6vw,32px);line-height:1.9;margin:6px 0}
+.pass .by{color:var(--soft);font-size:17px;font-weight:700}
+@media (max-width:760px){.cover{grid-template-columns:1fr}.opts{grid-template-columns:1fr}.keys{display:none}.dots{margin-inline-start:0}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <h1 class="serif">與宋元思書・課堂五問</h1>
+    <div class="dots" id="dots"></div>
+    <div class="timer off" id="timer"><span>⏱</span><span class="t" id="tt">0:30</span><button type="button" id="tgo">開始</button><button type="button" class="ghost" id="trs">重設</button></div>
+  </header>
+
+  <main class="stage" id="stage"></main>
+
+  <footer class="foot">
+    <button type="button" class="btn" id="prev">← 上一題</button>
+    <button type="button" class="btn ghost" id="passBtn">📜 看原文</button>
+    <span class="keys">空白鍵／→ 下一步　← 上一步　T 計時　P 原文</span>
+    <button type="button" class="btn rev" id="rev">揭示答案</button>
+    <button type="button" class="btn pri" id="next">開始 →</button>
+  </footer>
+</div>
+
+<div class="pass" id="pass" role="dialog" aria-label="原文">
+  <div class="box">
+    <h3 class="serif">與宋元思書　<span class="by">南朝梁・吳均</span></h3>
+    <p class="serif">風煙俱淨，天山共色。從流飄蕩，任意東西。自富陽至桐廬，一百許里，奇山異水，天下獨絕。</p>
+    <p class="serif">水皆縹碧，千丈見底。游魚細石，直視無礙。急湍甚箭，猛浪若奔。</p>
+    <p class="serif">夾岸高山，皆生寒樹，負勢競上，互相軒邈；爭高直指，千百成峰。泉水激石，泠泠作響；好鳥相鳴，嚶嚶成韻。蟬則千轉不窮，猿則百叫無絕。鳶飛戾天者，望峰息心；經綸世務者，窺谷忘反。橫柯上蔽，在晝猶昏；疏條交映，有時見日。</p>
+    <div style="text-align:right;margin-top:10px"><button type="button" class="btn" id="passClose">關閉</button></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var Q=[
+    {kind:"字詞",stem:'<q>急湍甚箭</q>的<q>甚</q>，意思最接近哪一個？',
+     opts:["非常","什麼","勝過","甚至"],ans:2,
+     why:"「甚」是<em>勝過、超過</em>。整句是說：湍急的水流比射出的箭還快。"},
+    {kind:"感官描寫",stem:'下列哪一句主要描寫的是<q>聲音</q>？',
+     opts:["水皆縹碧，千丈見底","爭高直指，千百成峰","疏條交映，有時見日","蟬則千轉不窮，猿則百叫無絕"],ans:3,serif:true,
+     why:"蟬鳴千轉、猿啼百叫，是<em>聽覺</em>描寫；其他三句寫水色、山勢、光影，都是視覺。"},
+    {kind:"作者心境",stem:'<q>鳶飛戾天者，望峰息心；經綸世務者，窺谷忘反</q>透露作者什麼想法？',
+     opts:["山水之美能讓人放下名利之心","勸人要努力追求功名","批評當官的人不懂欣賞山水","提醒山谷地勢險峻容易迷路"],ans:0,
+     why:"追求高位的人看見高峰，熱衷名利的心就平息；忙於世事的人看見幽谷，流連忘返。作者藉此表達<em>山水能洗去名利心、嚮往隱逸</em>。"},
+    {kind:"文章結構",stem:'開頭總說<q>奇山異水</q>，接下來作者描寫的順序是？',
+     opts:["先寫山，再寫水","先寫水，再寫山","只寫山，不寫水","先寫樹，再寫鳥"],ans:1,
+     why:"先寫「異水」（水皆縹碧……猛浪若奔），再寫「奇山」（夾岸高山……有時見日）。總說是「山、水」，分寫卻是<em>先水後山</em>。"},
+    {kind:"文體",stem:'題目<q>與宋元思書</q>的<q>書</q>，代表這篇文章是什麼？',
+     opts:["遊記","日記","奏章","書信"],ans:3,
+     why:"「書」就是<em>書信</em>。這是吳均寫給朋友宋元思的信，課文是信中描寫山水的一段。"}
+  ];
+  var L="ABCD";
+  var stage=document.getElementById("stage"),prev=document.getElementById("prev"),next=document.getElementById("next"),rev=document.getElementById("rev");
+  var dotsBox=document.getElementById("dots"),dots=[];
+  var screen=-1,shown=[false,false,false,false,false];
+
+  Q.forEach(function(q,i){var d=document.createElement("button");d.type="button";d.className="dot";d.textContent=i+1;d.setAttribute("aria-label","第 "+(i+1)+" 題");d.onclick=function(){go(i)};dotsBox.appendChild(d);dots.push(d)});
+
+  /* timer */
+  var TOTAL=30,remain=TOTAL,tid=null,last=0,ac=null;
+  var tbox=document.getElementById("timer"),tt=document.getElementById("tt"),tgo=document.getElementById("tgo");
+  function fmt(s){s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
+  function rt(){tt.textContent=fmt(remain);tbox.classList.toggle("urgent",remain<=5);tgo.textContent=tid!==null?"暫停":(remain<TOTAL&&remain>0?"繼續":"開始")}
+  function stop(){if(tid!==null){clearInterval(tid);tid=null}rt()}
+  function reset(){stop();remain=TOTAL;rt()}
+  function beep(){try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();[0,.3].forEach(function(o){var os=ac.createOscillator(),g=ac.createGain();os.frequency.value=880;g.gain.setValueAtTime(.0001,ac.currentTime+o);g.gain.exponentialRampToValueAtTime(.25,ac.currentTime+o+.03);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+o+.25);os.connect(g);g.connect(ac.destination);os.start(ac.currentTime+o);os.stop(ac.currentTime+o+.27)})}catch(e){}}
+  function tick(){var n=Date.now();remain-=(n-last)/1000;last=n;if(remain<=0){remain=0;stop();beep();return}rt()}
+  function toggle(){if(screen<0||screen>4)return;if(tid!==null){stop();return}if(remain<=0)remain=TOTAL;last=Date.now();tid=setInterval(tick,200);rt()}
+  tgo.onclick=function(){toggle();this.blur()};
+  document.getElementById("trs").onclick=function(){reset();this.blur()};
+
+  function cover(){
+    return '<section class="cover"><div>'+
+      '<h2 class="serif">課堂<span>五問</span></h2>'+
+      '<p>《與宋元思書》・南朝梁　吳均</p>'+
+      '<p>每題四個選項，想好後用手指比出答案：</p>'+
+      '<div class="rule">一根手指 = A　兩根 = B　三根 = C　四根 = D</div>'+
+      '</div>'+
+      '<svg viewBox="0 0 420 300" role="img" aria-label="兩岸高山與江水">'+
+      '<rect x="0" y="0" width="420" height="300" rx="22" fill="#fffdf6" stroke="#1f2f28" stroke-width="4"/>'+
+      '<circle cx="320" cy="70" r="34" fill="#f0b429"/>'+
+      '<path d="M0 230 L60 110 L105 170 L150 80 L210 230 Z" fill="#4c6b5d" stroke="#1f2f28" stroke-width="4" stroke-linejoin="round"/>'+
+      '<path d="M420 230 L370 120 L330 175 L290 105 L235 230 Z" fill="#7d9686" stroke="#1f2f28" stroke-width="4" stroke-linejoin="round"/>'+
+      '<path d="M120 296 C175 270 245 262 202 232 L226 232 C280 258 250 278 320 296 Z" fill="#7fc3bd" stroke="#1f2f28" stroke-width="4" stroke-linejoin="round"/>'+
+      '<path d="M206 262 h24 l-5 8 h-14 z" fill="#b97a06" stroke="#1f2f28" stroke-width="3"/>'+
+      '<path d="M120 60 q8 -8 16 0 q8 -8 16 0 M190 44 q6 -6 12 0 q6 -6 12 0" fill="none" stroke="#1f2f28" stroke-width="3" stroke-linecap="round"/>'+
+      '</svg></section>';
+  }
+  function qhtml(i){
+    var q=Q[i],on=shown[i];
+    return '<section class="'+(on?"revealed":"")+'">'+
+      '<div class="qhead"><span class="qno">第 '+(i+1)+' 題</span><span class="qkind">'+q.kind+'</span></div>'+
+      '<p class="stem serif">'+q.stem+'</p>'+
+      '<div class="opts">'+q.opts.map(function(o,k){return '<div class="opt'+(q.serif?" serif":"")+(k===q.ans?" ok":"")+'"><b>'+L[k]+'</b><span>'+o+'</span></div>'}).join("")+'</div>'+
+      '<div class="why'+(on?" on":"")+'">'+(on?'<span class="tag">答案 '+L[q.ans]+'</span>'+q.why:'先讓學生比出答案，再按「揭示答案」。')+'</div>'+
+      '</section>';
+  }
+  function sum(){
+    return '<section class="sum"><h2 class="serif">答案總覽</h2><p>請學生自己算答對幾題，舉手統計。</p><div class="sumlist">'+
+      Q.map(function(q,i){return '<div class="sumrow"><span class="n">第 '+(i+1)+' 題</span><span class="a">'+L[q.ans]+'</span><span>'+q.kind+'・'+q.opts[q.ans]+'</span></div>'}).join("")+
+      '</div></section>';
+  }
+  function render(){
+    if(screen<0){stage.innerHTML=cover();prev.hidden=true;rev.hidden=true;next.textContent="開始 →";tbox.classList.add("off")}
+    else if(screen>4){stage.innerHTML=sum();prev.hidden=false;prev.textContent="← 第 5 題";rev.hidden=true;next.textContent="回到封面";tbox.classList.add("off")}
+    else{stage.innerHTML=qhtml(screen);prev.hidden=false;prev.textContent=screen===0?"← 封面":"← 上一題";rev.hidden=false;rev.textContent=shown[screen]?"隱藏答案":"揭示答案";next.textContent=screen===4?"答案總覽 →":"下一題 →";tbox.classList.remove("off")}
+    dots.forEach(function(d,i){d.className="dot"+(i===screen?" now":(shown[i]?" done":""))});
+    rt();
+  }
+  function go(n){if(n!==screen&&n>=0&&n<=4)reset();if(n<0||n>4)stop();screen=n;render();window.scrollTo(0,0)}
+  function step(){if(screen<0)return go(0);if(screen>4)return;if(!shown[screen]){shown[screen]=true;stop();render()}else go(screen+1)}
+  function back(){if(screen<0)return;if(screen>4)return go(4);if(shown[screen]){shown[screen]=false;render()}else go(screen-1)}
+  next.onclick=function(){this.blur();if(screen>4){shown=[false,false,false,false,false];go(-1)}else go(screen+1)};
+  prev.onclick=function(){this.blur();go(screen>4?4:screen-1)};
+  rev.onclick=function(){this.blur();if(screen<0||screen>4)return;shown[screen]=!shown[screen];if(shown[screen])stop();render()};
+
+  var pass=document.getElementById("pass");
+  function passT(v){pass.classList.toggle("on",v===undefined?!pass.classList.contains("on"):v)}
+  document.getElementById("passBtn").onclick=function(){this.blur();passT(true)};
+  document.getElementById("passClose").onclick=function(){passT(false)};
+  pass.onclick=function(e){if(e.target===pass)passT(false)};
+
+  document.addEventListener("keydown",function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey)return;var k=e.key;
+    if(k==="Escape"){passT(false);return}
+    if(k==="p"||k==="P"){passT();return}
+    if(pass.classList.contains("on"))return;
+    if(k===" "||k==="ArrowRight"||k==="PageDown"){e.preventDefault();step()}
+    else if(k==="ArrowLeft"||k==="PageUp"){e.preventDefault();back()}
+    else if(k==="t"||k==="T")toggle();
+  });
+  render();
+})();
+</script>
+</body>
+</html>
