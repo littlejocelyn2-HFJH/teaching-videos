@@ -27,10 +27,19 @@ button:focus-visible{outline:4px solid #1d5fd6;outline-offset:2px}
 .modes{display:flex;gap:8px;margin-inline-start:auto}
 .mode{height:46px;padding:0 18px;border-radius:999px;border:3px solid var(--ink);background:var(--paper);font-weight:900;font-size:18px}
 .mode.on{background:var(--ink);color:#fff}
-.tl{display:flex;gap:6px;margin-top:10px;overflow-x:auto;padding-bottom:2px}
-.era{flex:none;border:2px solid var(--line);background:#fff;border-radius:12px;padding:4px 10px;text-align:center;min-width:64px}
+.tlwrap{display:flex;align-items:center;gap:10px;margin-top:10px}
+.tlhint{flex:none;background:var(--red);color:#fff;font-weight:900;font-size:14px;border-radius:12px;padding:6px 8px;line-height:1.2;text-align:center;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+.tl{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;padding:4px 2px 18px;position:relative}
+.tl::before{content:"";position:absolute;left:8px;right:8px;bottom:8px;height:4px;background:var(--ink);border-radius:2px}
+.tlend{flex:none;font-weight:900;font-size:13px;color:var(--sage);white-space:nowrap;align-self:flex-end;margin-bottom:2px}
+.era{position:relative}
+.era::after{content:"";position:absolute;left:50%;bottom:-16px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--paper);border:3px solid var(--ink)}
+.era.on::after{background:var(--red);border-color:var(--red);width:16px;height:16px;margin-left:-8px;bottom:-18px}
+.era:hover{border-color:var(--ink)}
+.era{flex:1 0 58px;border:2px solid var(--line);background:#fff;border-radius:12px;padding:4px 4px;text-align:center}
 .era b{display:block;font-size:17px;font-weight:900}
-.era small{display:block;font-size:11px;color:var(--sage);font-weight:700;white-space:nowrap}
+.era small{display:block;font-size:10px;color:var(--sage);font-weight:700;white-space:nowrap}
 .era.on{background:var(--mus);border-color:var(--ink)}
 .era.hint{border-color:var(--red);box-shadow:0 0 0 3px rgba(184,50,31,.25)}
 .tlnote{margin-top:6px;font-size:15px;font-weight:700;color:var(--sdeep);min-height:1.4em}
@@ -147,7 +156,7 @@ button:focus-visible{outline:4px solid #1d5fd6;outline-offset:2px}
       <button type="button" class="mode" id="mPlay">🔍 線索挑戰</button>
     </div>
   </div>
-  <div class="tl" id="tl" aria-label="朝代時間軸"></div>
+  <div class="tlwrap"><span class="tlhint" id="tlhint">👉 點朝代<br>看都城</span><div class="tl" id="tl" aria-label="朝代時間軸"></div><span class="tlend">時間 ➜</span></div>
   <div class="tlnote" id="tlnote">點朝代，看看那時候的都城在哪裡。</div>
 </header>
 
@@ -218,7 +227,7 @@ button:focus-visible{outline:4px solid #1d5fd6;outline-offset:2px}
     {n:"南宋",y:"1127–1279",c:["linan"],note:"金兵攻下汴京後，宋室南遷到臨安"},
     {n:"元",y:"1271–1368",c:["dadu"],note:"元朝稱這裡為「大都」"},
     {n:"明",y:"1368–1644",c:["dadu"],note:"明初都南京，明成祖遷都北京"},
-    {n:"清",y:"1644–1912",c:["dadu"]}
+    {n:"清",y:"1644–1912",c:["dadu"],note:"都城在北京（元朝時叫大都）"}
   ];
   var PROV=[["內蒙古",25.6,4],["遼寧",91.1,3.5],["寧夏",5.6,21.2],["甘肅",5,29.3],["陝西",15.6,20.3],["山西",37.2,22.2],["河北",51.7,19.4],["天津",66.7,16],["山東",70,26.3],["河南",47.8,40.4],["江蘇",77.2,37.7],["安徽",63.3,39.7],["湖北",37.2,51.7],["四川",6.7,52.6],["重慶",14.4,57.3],["貴州",7.2,68.6],["湖南",34.4,64.9],["江西",57.2,64.9],["浙江",81.7,59.8],["福建",70,71.1],["廣西",17.8,80.9],["廣東",52,77.5],["海南",23.3,97.3]];
   var GATE='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 14 L24 5 L42 14 L39 19 L9 19 Z" fill="currentColor"/><rect x="12" y="21" width="24" height="5" fill="currentColor"/><rect x="13" y="28" width="5" height="13" fill="currentColor"/><rect x="30" y="28" width="5" height="13" fill="currentColor"/><path d="M20 41 L20 33 Q24 29 28 33 L28 41 Z" fill="currentColor"/></svg>';
@@ -292,6 +301,7 @@ button:focus-visible{outline:4px solid #1d5fd6;outline-offset:2px}
   var fromCity=false;
   function setEra(i){
     if(mode==="play"&&deck&&pos<deck.length&&i!==null&&ERAS[i].n===deck[pos].w.dy){var s2=$("st2");if(s2)s2.classList.add("fin")}
+    if(i!==null){var th=$("tlhint");if(th)th.style.animation="none"}
     era=i;eraBtns.forEach(function(b,k){b.classList.toggle("on",k===i);b.classList.remove("hint")});
     CITIES.forEach(function(c){pins[c.id].classList.toggle("dim",i!==null&&ERAS[i].c.indexOf(c.id)<0)});
     if(i===null){if(mode==="explore"&&!fromCity){sel?showCity(sel):startView()}$("tlnote").textContent=mode==="play"?"先看線索卡上的朝代，在這裡點那個朝代，亮起來的就是當時的都城。":"點朝代，看看那時候的都城在哪裡。";return}
