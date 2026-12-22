@@ -105,6 +105,31 @@ button:focus-visible{outline:4px solid #1d5fd6;outline-offset:2px}
 .fun li{background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 14px 10px 44px;font-size:clamp(17px,1.6vw,20px);font-weight:700;line-height:1.55;position:relative}
 .fun li::before{content:"★";position:absolute;left:14px;top:9px;color:var(--mdeep);font-size:20px}
 @media (max-width:820px),(orientation:portrait){.ebody{grid-template-columns:1fr}.eart{max-width:280px}}
+.wk{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;padding:0;background:none;display:none;z-index:2}
+.map.lit .wk{display:block}
+.map.lit .pin{opacity:.22;pointer-events:none}
+.wk .ic{position:absolute;left:8px;top:8px;width:28px;height:28px;border-radius:50%;background:var(--red);border:3px solid #fff;display:grid;place-items:center;box-shadow:0 2px 0 rgba(30,42,36,.5)}
+.wk .ic svg{width:18px;height:18px}
+.wk .lb{position:absolute;display:none;background:var(--red);color:#fff;border:2px solid var(--ink);border-radius:10px;padding:2px 8px;white-space:nowrap;text-align:center;line-height:1.2}
+.wk .lb b{display:block;font-size:16px}.wk .lb small{display:block;font-size:11px;color:#ffe3d6}
+.wk.d-left .lb{right:44px;top:50%;transform:translateY(-50%)}
+.wk.d-right .lb{left:44px;top:50%;transform:translateY(-50%)}
+.wk.sel{z-index:4}.wk.sel .ic{left:0;top:0;width:44px;height:44px;animation:pop .5s}
+.wk.sel .ic svg{width:26px;height:26px}
+.wk.sel .lb{display:block}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+.wlist{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.wlist b{font-weight:900;color:var(--sage)}
+.wlist button{border:3px solid var(--red);background:#fff;border-radius:14px;padding:6px 14px;font-weight:900;font-size:19px;color:var(--red);line-height:1.2}
+.wlist button small{display:block;font-size:12px;color:var(--sage)}
+.wlist button.on{background:var(--red);color:#fff}.wlist button.on small{color:#ffe3d6}
+.place{display:flex;gap:10px;align-items:center;margin:12px 0 4px;background:#fff0ea;border:2px solid var(--red);border-radius:14px;padding:8px 14px}
+.place .pin-dot{flex:none;width:18px;height:18px;border-radius:50%;background:var(--red);border:3px solid #fff;box-shadow:0 0 0 2px var(--red)}
+.place b{display:block;font-size:20px;font-weight:900}.place small{display:block;font-size:15px;font-weight:700;color:var(--sdeep)}
+.wline{font-size:clamp(22px,2.4vw,30px);font-weight:900;line-height:1.5;margin:8px 0;padding-left:14px;border-left:6px solid var(--mus)}
+.wlink{font-size:17px;font-weight:700;color:var(--sdeep);background:var(--spale);border-radius:12px;padding:8px 12px}
+.mini{border:2px solid var(--ink);background:var(--mus);border-radius:10px;font-weight:900;font-size:15px;padding:2px 10px;margin-left:4px}
+.act{display:inline-block;border:2px solid var(--ink);background:#fff;border-radius:12px;padding:6px 12px;font-weight:900;font-size:17px;color:var(--ink);text-decoration:none}
 .pass{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
 .pass .t{font-weight:900;font-size:16px;margin-inline-end:4px}
 .stamp{width:54px;height:54px;border-radius:12px;border:2px dashed var(--line);display:grid;place-items:center;font-weight:900;font-size:13px;color:#a59a80;text-align:center;line-height:1.1}
@@ -153,6 +178,7 @@ button:focus-visible{outline:4px solid #1d5fd6;outline-offset:2px}
     <h1 class="serif">穿越古都・<span>文人地圖任務</span></h1>
     <div class="modes">
       <button type="button" class="mode on" id="mExplore">🗺 認識古都</button>
+      <button type="button" class="mode" id="mLit">📖 文學作品</button>
       <button type="button" class="mode" id="mPlay">🔍 線索挑戰</button>
     </div>
   </div>
@@ -311,14 +337,67 @@ button:focus-visible{outline:4px solid #1d5fd6;outline-offset:2px}
   }
   function eraIndex(name){for(var i=0;i<ERAS.length;i++)if(ERAS[i].n===name)return i;return null}
 
+  /* 文學作品篇 */
+  var WORKS=[
+    {id:"songyuan",t:"與宋元思書",a:"吳均",dy:"南北朝",dyt:"南朝梁",x:79.0,y:55.5,d:"left",pl:"富春江（富陽 → 桐廬）",now:"今浙江省杭州市富陽區、桐廬縣",
+     intro:"吳均寫信給朋友，描寫從富陽坐船到桐廬，沿著富春江一百多里，一路都是奇山異水。",
+     lines:["風煙俱淨，天山共色。從流飄蕩，任意東西。","自富陽至桐廬，一百許里，奇山異水，天下獨絕。"],
+     link:"富春江在臨安（今杭州）的西南邊；幾百年後，南宋就在附近的臨安建都。",city:"linan",
+     more:[["✏️ 挖空挑戰","songyuan-quiz.html"],["❓ 課堂十問","songyuan-5q.html"]]},
+    {id:"huxin",t:"湖心亭看雪",a:"張岱",dy:"明",dyt:"明末清初",x:80.78,y:54.07,d:"left",pl:"西湖・湖心亭",now:"今浙江省杭州市",
+     intro:"崇禎五年十二月，西湖連下三天大雪。張岱深夜划小船到湖心亭賞雪，竟遇到兩位也來賞雪的知音。這篇是明朝滅亡後，張岱回憶往事寫下的。",
+     lines:["霧凇沆碭，天與雲與山與水，上下一白。","莫說相公癡，更有癡似相公者。"],
+     link:"西湖所在的杭州，就是南宋的都城臨安。",city:"linan"},
+    {id:"daming",t:"大明湖",a:"劉鶚",dy:"清",dyt:"清末",x:63.45,y:25.49,d:"right",pl:"濟南・大明湖",now:"今山東省濟南市",
+     intro:"選自《老殘遊記》。老殘來到濟南，看見家家戶戶都有泉水和楊柳，又在大明湖邊遠望千佛山倒映在湖裡。",
+     lines:["家家泉水，戶戶垂楊。","四面荷花三面柳，一城山色半城湖。（鐵公祠的對聯）"],
+     link:"濟南不是古都，但城裡泉水特別多，被稱為「泉城」。",city:null}
+  ];
+  var BOOK='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 12 q8 -4 16 2 q8 -6 16 -2 v26 q-8 -4 -16 2 q-8 -6 -16 -2 z" fill="#fffdf4" stroke="#fffdf4" stroke-width="2" stroke-linejoin="round"/><path d="M24 14 v26" stroke="#b8321f" stroke-width="3"/></svg>';
+  var wpins={},wsel=null;
+  WORKS.forEach(function(w){
+    var b=document.createElement("button");b.type="button";b.className="wk d-"+w.d;b.style.left=w.x+"%";b.style.top=w.y+"%";
+    b.setAttribute("aria-label",w.t+"："+w.pl);
+    b.innerHTML='<span class="ic">'+BOOK+'</span><span class="lb"><b>〈'+w.t+'〉</b><small>'+w.pl+'</small></span>';
+    b.addEventListener("click",function(){showWork(w.id)});
+    map.appendChild(b);wpins[w.id]=b;
+  });
+  function litList(){
+    return '<div class="wlist"><b>點一篇課文：</b>'+WORKS.map(function(w){return '<button type="button" data-w="'+w.id+'" class="'+(w.id===wsel?"on":"")+'">〈'+w.t+'〉<small>'+w.dyt+'・'+w.a+'</small></button>'}).join("")+'</div>';
+  }
+  function bindLit(){
+    Array.prototype.forEach.call($("panel").querySelectorAll("[data-w]"),function(b){b.onclick=function(){showWork(b.getAttribute("data-w"))}});
+    Array.prototype.forEach.call($("panel").querySelectorAll("[data-city]"),function(b){b.onclick=function(){setMode("explore");showCity(b.getAttribute("data-city"))}});
+  }
+  function litStart(){
+    wsel=null;WORKS.forEach(function(w){wpins[w.id].classList.remove("sel")});
+    $("panel").innerHTML=litList()+'<div class="start"><p>課本裡的文章，很多都寫在真實的地方。點一篇課文，看看作者當時在哪裡、那個地方現在叫什麼。</p><p>地圖上的 <b>紅色書本</b> 就是課文裡的景點。</p></div>';
+    bindLit();
+  }
+  function showWork(id){
+    if(mode!=="lit")setMode("lit");
+    wsel=id;var w=null;WORKS.forEach(function(x){if(x.id===id)w=x;wpins[x.id].classList.toggle("sel",x.id===id)});
+    var i=eraIndex(w.dy);if(i!==null)setEra(i);
+    $("tlnote").textContent="〈"+w.t+"〉是"+w.dyt+"的作品，作者"+w.a+"。";
+    $("panel").innerHTML=litList()+
+      '<div class="cityhead"><h2 class="serif" style="font-size:clamp(34px,4vw,50px)">〈'+w.t+'〉</h2><span class="now">'+w.dyt+'・'+w.a+'</span></div>'+
+      '<div class="place"><span class="pin-dot"></span><div><b>'+w.pl+'</b><small>'+w.now+'</small></div></div>'+
+      '<p class="status">'+w.intro+'</p>'+
+      w.lines.map(function(l){return '<p class="wline serif">'+l+'</p>'}).join("")+
+      '<p class="wlink">🏯 '+w.link+(w.city?' <button type="button" class="mini" data-city="'+w.city+'">看'+byId(w.city).name+' →</button>':'')+'</p>'+
+      (w.more?'<div class="caps"><b>課堂活動</b>'+w.more.map(function(m){return '<a class="act" href="'+m[1]+'" target="_blank" rel="noopener">'+m[0]+'</a>'}).join("")+'</div>':'');
+    bindLit();$("panel").scrollTop=0;
+  }
   /* 模式 */
   var mode="explore",sel=null;
   $("mExplore").onclick=function(){setMode("explore")};
   $("mPlay").onclick=function(){setMode("play")};
+  $("mLit").onclick=function(){setMode("lit")};
   function setMode(m){
-    mode=m;$("mExplore").classList.toggle("on",m==="explore");$("mPlay").classList.toggle("on",m==="play");
+    mode=m;$("mExplore").classList.toggle("on",m==="explore");$("mPlay").classList.toggle("on",m==="play");$("mLit").classList.toggle("on",m==="lit");
+    map.classList.toggle("lit",m==="lit");
     clearPinState();setEra(null);
-    if(m==="explore"){sel?showCity(sel):startView()}else{if(!deck)newDeck();renderPlay()}
+    if(m==="explore"){sel?showCity(sel):startView()}else if(m==="lit"){litStart()}else{if(!deck)newDeck();renderPlay()}
   }
   function clearPinState(){CITIES.forEach(function(c){var p=pins[c.id];p.classList.remove("sel","ok","no","glow","dim")})}
   function onCity(id){if(mode==="explore")showCity(id);else answer(id)}
@@ -329,7 +408,8 @@ button:focus-visible{outline:4px solid #1d5fd6;outline-offset:2px}
       '<p>① 先找到地圖上的 <b>黃河</b> 和 <b>長江</b>，古都大多在這兩條大河附近。藍色小點是 <b>現在的大城市</b>（上海、武漢、廣州……），可以拿來對照位置。</p>'+
       '<p>② 點地圖上的 <b>城門圖示</b>，看看古代都城叫什麼、現在是哪個城市、哪些文人在那裡留下名篇。</p>'+
       '<p>③ 點上方的 <b>朝代</b>，看看那個時代的都城在哪裡。</p>'+
-      '<p>④ 認識好了，按右上角的 <b>🔍 線索挑戰</b>，看看誰能把詩句送回正確的古都！</p></div>';
+      '<p>④ 想知道課文寫的是哪裡？按 <b>📖 文學作品</b>，點篇名就會在地圖上標出景點。</p>'+
+      '<p>⑤ 認識好了，按右上角的 <b>🔍 線索挑戰</b>，看看誰能把詩句送回正確的古都！</p></div>';
   }
   function showCity(id){
     sel=id;var c=byId(id);
