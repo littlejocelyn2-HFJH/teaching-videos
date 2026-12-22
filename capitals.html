@@ -118,6 +118,11 @@ button:focus-visible{outline:4px solid #1d5fd6;outline-offset:2px}
 .wk.sel .ic svg{width:26px;height:26px}
 .wk.sel .lb{display:block}
 @keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+.insp-note{font-size:14px;font-weight:700;color:#7a2112;background:#fff0ea;border:2px dashed var(--red);border-radius:10px;padding:6px 10px}
+.pinbox{position:relative;min-height:140px}
+.pinbox span[class*="_board"],.pinbox span[data-pin-log]{position:relative;z-index:1}
+.pinfail{color:var(--sage);font-weight:700;font-size:15px}
+.pinbox span ~ .pinfail{display:none}
 .wlist{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 .wlist b{font-weight:900;color:var(--sage)}
 .wlist button{border:3px solid var(--red);background:#fff;border-radius:14px;padding:6px 14px;font-weight:900;font-size:19px;color:var(--red);line-height:1.2}
@@ -180,6 +185,7 @@ button:focus-visible{outline:4px solid #1d5fd6;outline-offset:2px}
       <button type="button" class="mode on" id="mExplore">🗺 認識古都</button>
       <button type="button" class="mode" id="mPlay">🔍 線索挑戰</button>
       <button type="button" class="mode" id="mLit">📖 文學作品</button>
+      <button type="button" class="mode" id="mInsp">🎨 海報靈感</button>
     </div>
   </div>
   <div class="tlwrap"><span class="tlhint" id="tlhint">👉 點朝代<br>看都城</span><div class="tl" id="tl" aria-label="朝代時間軸"></div><span class="tlend">時間 ➜</span></div>
@@ -388,16 +394,31 @@ button:focus-visible{outline:4px solid #1d5fd6;outline-offset:2px}
       (w.more?'<div class="caps"><b>課堂活動</b>'+w.more.map(function(m){return '<a class="act" href="'+m[1]+'" target="_blank" rel="noopener">'+m[0]+'</a>'}).join("")+'</div>':'');
     bindLit();$("panel").scrollTop=0;
   }
+  /* 海報靈感牆（Pinterest 官方看板嵌入，圖片不下載到本站） */
+  var BOARD="https://www.pinterest.com/jucy0196/%E5%8F%A4%E9%83%BD%E6%97%85%E9%81%8A%E6%B5%B7%E5%A0%B1/";
+  function showInsp(){
+    var w=Math.max(260,Math.min(900,$("panel").clientWidth-50));
+    $("panel").innerHTML='<div class="cityhead"><h2 class="serif" style="font-size:clamp(34px,4vw,50px)">🎨 海報靈感牆</h2></div>'+
+      '<p class="status">做旅遊海報之前，先看看別人怎麼搭配<b>照片</b>、<b>標題</b>和<b>小字說明</b>。挑一張最喜歡的，想想：它的標題放在哪裡？用了幾種顏色？</p>'+
+      '<p class="insp-note">以下海報為設計參考，版權屬原作者所有，請勿下載或放進自己的作品。自己的海報照片請用 Canva 圖庫。</p>'+
+      '<div id="pinBox" class="pinbox"><a data-pin-do="embedBoard" data-pin-board-width="'+w+'" data-pin-scale-height="520" data-pin-scale-width="110" href="'+BOARD+'"></a>'+
+      '<p class="pinfail">靈感牆載入中……如果一直沒出現，可能是學校網路擋住了 Pinterest，請按下面的按鈕直接打開。</p></div>'+
+      '<p><a class="act" href="'+BOARD+'" target="_blank" rel="noopener">在 Pinterest 打開看板 ↗</a></p>';
+    if(window.PinUtils&&window.PinUtils.build){window.PinUtils.build()}
+    else if(!document.getElementById("pinjs")){var sc=document.createElement("script");sc.id="pinjs";sc.async=true;sc.src="https://assets.pinterest.com/js/pinit.js";document.body.appendChild(sc)}
+    $("panel").scrollTop=0;
+  }
   /* 模式 */
   var mode="explore",sel=null;
   $("mExplore").onclick=function(){setMode("explore")};
   $("mPlay").onclick=function(){setMode("play")};
   $("mLit").onclick=function(){setMode("lit")};
+  $("mInsp").onclick=function(){setMode("insp")};
   function setMode(m){
-    mode=m;$("mExplore").classList.toggle("on",m==="explore");$("mPlay").classList.toggle("on",m==="play");$("mLit").classList.toggle("on",m==="lit");
+    mode=m;$("mExplore").classList.toggle("on",m==="explore");$("mPlay").classList.toggle("on",m==="play");$("mLit").classList.toggle("on",m==="lit");$("mInsp").classList.toggle("on",m==="insp");
     map.classList.toggle("lit",m==="lit");
     clearPinState();setEra(null);
-    if(m==="explore"){sel?showCity(sel):startView()}else if(m==="lit"){litStart()}else{if(!deck)newDeck();renderPlay()}
+    if(m==="explore"){sel?showCity(sel):startView()}else if(m==="lit"){litStart()}else if(m==="insp"){showInsp()}else{if(!deck)newDeck();renderPlay()}
   }
   function clearPinState(){CITIES.forEach(function(c){var p=pins[c.id];p.classList.remove("sel","ok","no","glow","dim")})}
   function onCity(id){if(mode==="explore")showCity(id);else answer(id)}
@@ -409,7 +430,8 @@ button:focus-visible{outline:4px solid #1d5fd6;outline-offset:2px}
       '<p>② 點地圖上的 <b>城門圖示</b>，看看古代都城叫什麼、現在是哪個城市、哪些文人在那裡留下名篇。</p>'+
       '<p>③ 點上方的 <b>朝代</b>，看看那個時代的都城在哪裡。</p>'+
       '<p>④ 認識好了，按右上角的 <b>🔍 線索挑戰</b>，看看誰能把詩句送回正確的古都！</p>'+
-      '<p>⑤ 最後按 <b>📖 文學作品</b>，點課文篇名，看看課文裡的景點在哪裡。</p></div>';
+      '<p>⑤ 按 <b>📖 文學作品</b>，點課文篇名，看看課文裡的景點在哪裡。</p>'+
+      '<p>⑥ 要做旅遊海報了？按 <b>🎨 海報靈感</b>，先看看別人的海報怎麼設計。</p></div>';
   }
   function showCity(id){
     sel=id;var c=byId(id);
