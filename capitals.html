@@ -43,8 +43,6 @@ button:focus-visible{outline:4px solid #1d5fd6;outline-offset:2px}
 .prov{position:absolute;transform:translate(-50%,-50%);font-size:12px;font-weight:700;color:rgba(30,42,36,.5);letter-spacing:.1em;pointer-events:none;white-space:nowrap}
 .map.noprov .prov{display:none}
 .river{position:absolute;transform:translate(-50%,-50%);font-size:13px;font-weight:900;color:#2c6e8a;background:rgba(255,255,255,.7);border-radius:6px;padding:0 6px;pointer-events:none}
-.home{position:absolute;transform:translate(-50%,-100%);background:var(--red);color:#fff;font-weight:900;font-size:13px;border-radius:10px;padding:3px 8px;white-space:nowrap;pointer-events:none}
-.home::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:var(--red)}
 .pin{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;padding:0;background:none}
 .pin .ic{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;background:var(--mus);border:3px solid var(--ink);display:grid;place-items:center;box-shadow:0 3px 0 rgba(30,42,36,.6);transition:transform .2s,opacity .2s}
 .pin .ic svg{width:24px;height:24px;color:#7a2112}
@@ -210,7 +208,6 @@ button:focus-visible{outline:4px solid #1d5fd6;outline-offset:2px}
   var map=$("map");
   PROV.forEach(function(p){var s=document.createElement("span");s.className="prov";s.textContent=p[0];s.style.left=p[1]+"%";s.style.top=p[2]+"%";map.appendChild(s)});
   [["黃河",62,28.5],["長江",50,55.5]].forEach(function(r){var s=document.createElement("span");s.className="river";s.textContent=r[0];s.style.left=r[1]+"%";s.style.top=r[2]+"%";map.appendChild(s)});
-  var home=document.createElement("span");home.className="home";home.textContent="📍 我們在臺灣";home.style.left="84%";home.style.top="77%";map.appendChild(home);
   var pins={};
   CITIES.forEach(function(c){
     var b=document.createElement("button");b.type="button";b.className="pin d-"+c.d;b.style.left=c.x+"%";b.style.top=c.y+"%";
@@ -252,7 +249,7 @@ button:focus-visible{outline:4px solid #1d5fd6;outline-offset:2px}
   /* 認識古都 */
   function startView(){
     $("panel").innerHTML='<div class="start"><p style="font-size:30px;font-weight:900;margin:0 0 10px" class="serif">歡迎來到古代中國！</p>'+
-      '<p>① 先找到左下角的 <b>📍 臺灣</b>，那是我們現在的位置。</p>'+
+      '<p>① 先找到地圖上的 <b>黃河</b> 和 <b>長江</b>，古都大多在這兩條大河附近。</p>'+
       '<p>② 點地圖上的 <b>城門圖示</b>，看看古代都城叫什麼、現在是哪個城市、哪些文人在那裡留下名篇。</p>'+
       '<p>③ 點上方的 <b>朝代</b>，看看那個時代的都城在哪裡。</p>'+
       '<p>④ 認識好了，按右上角的 <b>🔍 線索挑戰</b>，看看誰能把詩句送回正確的古都！</p></div>';
