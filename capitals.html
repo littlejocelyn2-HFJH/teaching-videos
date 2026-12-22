@@ -207,7 +207,7 @@ button:focus-visible{outline:4px solid #1d5fd6;outline-offset:2px}
   /* 地圖圖層 */
   var map=$("map");
   PROV.forEach(function(p){var s=document.createElement("span");s.className="prov";s.textContent=p[0];s.style.left=p[1]+"%";s.style.top=p[2]+"%";map.appendChild(s)});
-  [["黃河",62,28.5],["長江",50,55.5]].forEach(function(r){var s=document.createElement("span");s.className="river";s.textContent=r[0];s.style.left=r[1]+"%";s.style.top=r[2]+"%";map.appendChild(s)});
+  [["黃河",61,25.5],["長江",50,55.5]].forEach(function(r){var s=document.createElement("span");s.className="river";s.textContent=r[0];s.style.left=r[1]+"%";s.style.top=r[2]+"%";map.appendChild(s)});
   var pins={};
   CITIES.forEach(function(c){
     var b=document.createElement("button");b.type="button";b.className="pin d-"+c.d;b.style.left=c.x+"%";b.style.top=c.y+"%";
