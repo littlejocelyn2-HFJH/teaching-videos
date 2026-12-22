@@ -92,6 +92,12 @@ button:focus-visible{outline:4px solid #1d5fd6;outline-offset:2px}
 .clue .big{font-size:clamp(26px,3vw,38px);line-height:1.45;font-weight:900;margin:8px 0 6px}
 .clue .src{font-size:18px;font-weight:700;color:var(--mdeep)}
 .ask{font-size:20px;font-weight:900;margin:4px 0 10px}
+.clue .dyn{float:right;margin:0 0 6px 12px;background:var(--mus);border:3px solid var(--ink);border-radius:14px;padding:4px 14px;text-align:center;line-height:1.1}
+.clue .dyn small{display:block;font-size:13px;font-weight:900;color:var(--sdeep)}
+.clue .dyn b{display:block;font-size:clamp(28px,3vw,40px);font-weight:900}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.steps span{background:var(--spale);border:2px solid var(--sage);border-radius:12px;padding:4px 12px;font-weight:900;font-size:17px}
+.steps span.fin{background:#3f7d55;border-color:#3f7d55;color:#fff}
 .ans{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .ans button{min-height:62px;border-radius:14px;border:3px solid var(--ink);background:var(--cream);font-weight:900;font-size:20px;line-height:1.1}
 .ans button small{display:block;font-size:13px;color:var(--sage)}
@@ -148,16 +154,16 @@ button:focus-visible{outline:4px solid #1d5fd6;outline-offset:2px}
     {id:"changan",name:"長安",now:"今西安",prov:"陝西省",x:18.56,y:36.14,d:"up",dyn:["西漢","隋","唐"],
      status:"西漢、隋、唐的都城，也是絲綢之路的起點。唐朝最熱鬧的時候，城裡住了上百萬人。",
      ws:[{n:"司馬相如",dy:"西漢",wk:"《上林賦》",q:"蕩蕩乎八川分流",rel:"西漢辭賦家，在長安宮廷獻賦，是漢賦的代表人物。",clue:1},
-         {n:"李白",dy:"唐",wk:"《清平調》",q:"雲想衣裳花想容，春風拂檻露華濃",rel:"在長安宮廷奉詔，寫給楊貴妃的詩。",clue:1},
-         {n:"杜甫",dy:"唐",wk:"《春望》",q:"國破山河在，城春草木深",rel:"安史之亂中被困長安，望著春天的都城所寫。",clue:1},
-         {n:"王維",dy:"唐",wk:"《送元二使安西》",q:"勸君更盡一杯酒，西出陽關無故人",rel:"在長安附近的渭城，送別即將遠行的朋友。",clue:1}]},
+         {n:"李白",dy:"唐",tip:"李白在唐朝的「首都」皇宮裡寫這首詩，不是東都。",wk:"《清平調》",q:"雲想衣裳花想容，春風拂檻露華濃",rel:"在長安宮廷奉詔，寫給楊貴妃的詩。",clue:1},
+         {n:"杜甫",dy:"唐",tip:"「國破」說的是唐朝的首都被叛軍攻陷，不是東都。",wk:"《春望》",q:"國破山河在，城春草木深",rel:"安史之亂中被困長安，望著春天的都城所寫。",clue:1},
+         {n:"王維",dy:"唐",tip:"送朋友往西出陽關，出發地是唐朝首都附近的渭城。",wk:"《送元二使安西》",q:"勸君更盡一杯酒，西出陽關無故人",rel:"在長安附近的渭城，送別即將遠行的朋友。",clue:1}]},
     {id:"luoyang",name:"洛陽",now:"今洛陽",prov:"河南省",x:38.06,y:34.88,d:"down",dyn:["東漢","曹魏","西晉","北魏","隋唐東都"],
      status:"東漢、曹魏、西晉、北魏的都城；隋唐時是「東都」，以牡丹聞名天下。",
-     ws:[{n:"曹植",dy:"三國",wk:"《洛神賦》",q:"翩若驚鴻，婉若游龍",rel:"曹魏宗室，寫洛水女神的傳說，辭采華美。",clue:1},
-         {n:"左思",dy:"兩晉",wk:"《三都賦》",q:"",rel:"西晉文學家，在洛陽寫成《三都賦》，大家爭相傳抄，造成「洛陽紙貴」。",clue:1,
+     ws:[{n:"曹植",dy:"三國",tip:"曹植是曹操的兒子，屬於三國中的「曹魏」。",wk:"《洛神賦》",q:"翩若驚鴻，婉若游龍",rel:"曹魏宗室，寫洛水女神的傳說，辭采華美。",clue:1},
+         {n:"左思",dy:"兩晉",tip:"左思是「西晉」的人，看看西晉的都城在哪裡。",wk:"《三都賦》",q:"",rel:"西晉文學家，在洛陽寫成《三都賦》，大家爭相傳抄，造成「洛陽紙貴」。",clue:1,
           cue:{tag:"成語",big:"大家搶著抄寫左思的《三都賦》，連紙都漲價了——成語「＿＿紙貴」。",src:"西晉・左思"}},
-         {n:"劉禹錫",dy:"唐",wk:"《賞牡丹》",q:"唯有牡丹真國色，花開時節動京城",rel:"寫洛陽牡丹盛開時，滿城為之轟動的景象。",clue:1},
-         {n:"白居易",dy:"唐",wk:"《香山寺二絕》",q:"家醞滿瓶書滿架，半移生計入香山",rel:"晚年定居洛陽，常往龍門香山寺，自號「香山居士」。",clue:1}]},
+         {n:"劉禹錫",dy:"唐",tip:"這座城是唐朝的「東都」，以牡丹聞名天下。",wk:"《賞牡丹》",q:"唯有牡丹真國色，花開時節動京城",rel:"寫洛陽牡丹盛開時，滿城為之轟動的景象。",clue:1},
+         {n:"白居易",dy:"唐",tip:"白居易晚年住在唐朝的「東都」，城外有龍門石窟和香山寺。",wk:"《香山寺二絕》",q:"家醞滿瓶書滿架，半移生計入香山",rel:"晚年定居洛陽，常往龍門香山寺，自號「香山居士」。",clue:1}]},
     {id:"bianjing",name:"汴京",now:"今開封",prov:"河南省",x:48.39,y:34.07,d:"up",dyn:["北宋"],
      status:"北宋的都城，商業繁華、夜市熱鬧，《清明上河圖》畫的就是這座城。",
      ws:[{n:"張擇端",dy:"北宋",wk:"《清明上河圖》",q:"",rel:"畫出汴京汴河兩岸的市井繁華，是認識北宋都城的圖像名作。",clue:1,
@@ -168,10 +174,10 @@ button:focus-visible{outline:4px solid #1d5fd6;outline-offset:2px}
     {id:"jianye",name:"建康",now:"今南京",prov:"江蘇省",x:73.33,y:46.23,d:"up",dyn:["東吳（建業）","東晉","南朝"],
      status:"東吳時叫「建業」，東晉、南朝改稱「建康」，前後六個朝代在此建都，所以叫「六朝古都」。",
      ws:[{n:"王羲之",dy:"兩晉",wk:"《蘭亭集序》",q:"群賢畢至，少長咸集",rel:"東晉「書聖」，王家是住在建康烏衣巷的名門大族；《蘭亭集序》則寫於會稽（今紹興）。",clue:0},
-         {n:"謝朓",dy:"南北朝",wk:"《晚登三山還望京邑》",q:"餘霞散成綺，澄江靜如練",rel:"傍晚登上建康西南的三山，回望京城所寫，描寫夕陽下的長江。",clue:1},
-         {n:"蕭統",dy:"南北朝",wk:"《昭明文選》",q:"",rel:"南朝梁的昭明太子，在建康東宮主持編成《文選》，是現存最早的詩文總集。",clue:1,
+         {n:"謝朓",dy:"南北朝",tip:"謝朓是「南朝」齊的詩人，看看南朝的都城在哪裡。",wk:"《晚登三山還望京邑》",q:"餘霞散成綺，澄江靜如練",rel:"傍晚登上建康西南的三山，回望京城所寫，描寫夕陽下的長江。",clue:1},
+         {n:"蕭統",dy:"南北朝",tip:"蕭統是「南朝」梁的太子，看看南朝的都城在哪裡。",wk:"《昭明文選》",q:"",rel:"南朝梁的昭明太子，在建康東宮主持編成《文選》，是現存最早的詩文總集。",clue:1,
           cue:{tag:"人物",big:"我是南朝梁的太子，在東宮編了一部《文選》，是現存最早的詩文總集。我的東宮在哪座城？",src:"昭明太子・蕭統"}},
-         {n:"庾信",dy:"南北朝",wk:"《哀江南賦》",q:"日暮途遠，人間何世",rel:"梁亡後被迫留在北方，寫下懷念故都建康、哀悼故國的名篇。",clue:1}]},
+         {n:"庾信",dy:"南北朝",tip:"庾信懷念的是故國「南朝」梁的都城。",wk:"《哀江南賦》",q:"日暮途遠，人間何世",rel:"梁亡後被迫留在北方，寫下懷念故都建康、哀悼故國的名篇。",clue:1}]},
     {id:"linan",name:"臨安",now:"今杭州",prov:"浙江省",x:80.89,y:53.98,d:"down",dyn:["南宋"],
      status:"南宋的都城，以西湖聞名，文人雅士聚集在湖光山色之間。",
      ws:[{n:"陸游",dy:"南宋",wk:"《臨安春雨初霽》",q:"小樓一夜聽春雨，深巷明朝賣杏花",rel:"在臨安等候皇帝召見時，聽雨寫下的詩。",clue:1},
@@ -229,9 +235,10 @@ button:focus-visible{outline:4px solid #1d5fd6;outline-offset:2px}
     b.onclick=function(){setEra(era===i?null:i)};$("tl").appendChild(b);eraBtns.push(b);
   });
   function setEra(i){
+    if(mode==="play"&&deck&&pos<deck.length&&i!==null&&ERAS[i].n===deck[pos].w.dy){var s2=$("st2");if(s2)s2.classList.add("fin")}
     era=i;eraBtns.forEach(function(b,k){b.classList.toggle("on",k===i);b.classList.remove("hint")});
     CITIES.forEach(function(c){pins[c.id].classList.toggle("dim",i!==null&&ERAS[i].c.indexOf(c.id)<0)});
-    if(i===null){$("tlnote").textContent=mode==="play"?"卡住了？按「💡 提示」看看作者是哪個朝代。":"點朝代，看看那時候的都城在哪裡。";return}
+    if(i===null){$("tlnote").textContent=mode==="play"?"先看線索卡上的朝代，在這裡點那個朝代，亮起來的就是當時的都城。":"點朝代，看看那時候的都城在哪裡。";return}
     var e=ERAS[i];
     $("tlnote").textContent=e.n+"（"+e.y+"）："+(e.note||("都城在"+e.c.map(function(id){var c=byId(id);return c.name+"（"+c.now+"）"}).join("、")));
   }
@@ -289,27 +296,29 @@ button:focus-visible{outline:4px solid #1d5fd6;outline-offset:2px}
     var k=deck[pos],w=k.w,cue=w.cue||{tag:"名句",big:"「"+w.q+"」",src:w.dy+"・"+w.n+w.wk};
     $("panel").innerHTML=passHTML()+
       '<div class="prog">線索 '+(pos+1)+' / '+deck.length+'　・　第一次就答對 '+firstOk+' 張</div>'+
-      '<div class="clue"><span class="tag">'+cue.tag+'</span><div class="big serif">'+cue.big+'</div><div class="src">'+cue.src+'</div></div>'+
+      '<div class="clue"><div class="dyn"><small>朝代</small><b>'+w.dy+'</b></div><span class="tag">'+cue.tag+'</span><div class="big serif">'+cue.big+'</div><div class="src">'+cue.src+'</div></div>'+
+      '<div class="steps"><span id="st1">① 看朝代：'+w.dy+'</span><span id="st2">② 在上方時間軸點「'+w.dy+'」</span><span id="st3">③ 送回亮起來的都城</span></div>'+
       '<div class="ask">這張線索要送回哪一座古都？點地圖或下面的按鈕。</div>'+
       '<div class="ans" id="ans">'+CITIES.map(function(c){return '<button type="button" data-id="'+c.id+'">'+c.name+'<small>'+c.now+'</small></button>'}).join("")+'</div>'+
-      '<div class="tools"><button type="button" class="btn" id="hintBtn">💡 提示：看朝代</button><button type="button" class="btn pri" id="nextBtn" hidden>下一張線索 →</button></div>'+
+      '<div class="tools"><button type="button" class="btn" id="hintBtn">💡 提示</button><button type="button" class="btn pri" id="nextBtn" hidden>下一張線索 →</button></div>'+
       '<div class="fb" id="fb"></div>';
     Array.prototype.forEach.call($("ans").querySelectorAll("button"),function(b){b.onclick=function(){answer(b.getAttribute("data-id"))}});
-    $("hintBtn").onclick=hint;$("nextBtn").onclick=function(){pos++;tries=0;solved=false;usedHint=false;setEra(null);renderPlay()};
+    $("hintBtn").onclick=hint;$("st1").classList.add("fin");$("nextBtn").onclick=function(){pos++;tries=0;solved=false;usedHint=false;setEra(null);renderPlay()};
     $("panel").scrollTop=0;
   }
   function hint(){
     var w=deck[pos].w,i=eraIndex(w.dy);usedHint=true;
     if(i!==null){setEra(i);eraBtns[i].classList.add("hint");eraBtns[i].scrollIntoView({block:"nearest",inline:"center"})}
     var fb=$("fb");fb.className="fb hnt";setTimeout(function(){fb.scrollIntoView({block:"nearest"})},0);
-    fb.textContent=w.n+"是"+w.dy+(/[代朝]$/.test(w.dy)?"":"時代")+"的人。看看上方時間軸，「"+w.dy+"」的都城在哪裡？";
+    var cands=i!==null?ERAS[i].c:[];
+    fb.textContent=(cands.length>1?"「"+w.dy+"」有兩個都城：亮起來的"+cands.map(function(id){return byId(id).name}).join("和")+"。"+(w.tip||""):"時間軸上「"+w.dy+"」亮起來的城市，就是當時的都城。"+(w.tip||""));
   }
   function answer(id){
     if(mode!=="play"||pos>=deck.length||solved)return;
     var k=deck[pos],c=byId(k.c),btn=$("ans").querySelector('[data-id="'+id+'"]');
     tries++;
     if(id===k.c){
-      solved=true;if(tries===1)firstOk++;stamps[id]=true;
+      solved=true;if(tries===1)firstOk++;stamps[id]=true;["st1","st2","st3"].forEach(function(x){var e=$(x);if(e)e.classList.add("fin")});
       setEra(null);clearPinState();pins[id].classList.add("ok","sel");btn.classList.add("ok");
       var fb=$("fb");fb.className="fb okk";
       fb.innerHTML='✓ 答對了！是 <b>'+c.name+'</b>（'+c.now+'）。'+esc(k.w.n)+esc(k.w.wk)+'：'+esc(k.w.rel);
