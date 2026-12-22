@@ -41,7 +41,9 @@ button:focus-visible{outline:4px solid #1d5fd6;outline-offset:2px}
 .map{position:relative;display:inline-block;height:100%;border:3px solid var(--ink);border-radius:18px;overflow:hidden;background:#dfe9ef}
 .map img{height:100%;width:auto;display:block}
 .prov{position:absolute;transform:translate(-50%,-50%);font-size:12px;font-weight:700;color:rgba(30,42,36,.5);letter-spacing:.1em;pointer-events:none;white-space:nowrap}
-.map.noprov .prov{display:none}
+.map.noprov .prov,.map.noprov .mod{display:none}
+.mod{position:absolute;font-size:13px;font-weight:900;color:#24506a;white-space:nowrap;pointer-events:none;transform:translate(-5px,-50%);text-shadow:0 0 3px #fff,0 0 3px #fff}
+.mod i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#24506a;border:2px solid #fff;margin-right:4px;vertical-align:-1px}
 .river{position:absolute;transform:translate(-50%,-50%);font-size:13px;font-weight:900;color:#2c6e8a;background:rgba(255,255,255,.7);border-radius:6px;padding:0 6px;pointer-events:none}
 .pin{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;padding:0;background:none}
 .pin .ic{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;background:var(--mus);border:3px solid var(--ink);display:grid;place-items:center;box-shadow:0 3px 0 rgba(30,42,36,.6);transition:transform .2s,opacity .2s}
@@ -134,7 +136,7 @@ button:focus-visible{outline:4px solid #1d5fd6;outline-offset:2px}
     <div class="map" id="map">
       <img src="capitals-map.jpg" width="1638" height="2458" alt="中國東半部地形圖，標出六座古都與現代省份">
     </div>
-    <button type="button" class="mapbtn" id="provBtn">現代省份：開</button>
+    <button type="button" class="mapbtn" id="provBtn">現代地名：開</button>
   </div>
   <section class="panel" id="panel" aria-live="polite"></section>
 </main>
@@ -198,7 +200,7 @@ button:focus-visible{outline:4px solid #1d5fd6;outline-offset:2px}
     {n:"明",y:"1368–1644",c:["dadu"],note:"明初都南京，明成祖遷都北京"},
     {n:"清",y:"1644–1912",c:["dadu"]}
   ];
-  var PROV=[["內蒙古",25.6,4],["遼寧",91.1,3.5],["寧夏",5.6,21.2],["甘肅",5,29.3],["陝西",15.6,20.3],["山西",37.2,22.2],["河北",51.7,19.4],["天津",66.7,16],["山東",70,26.3],["河南",47.8,40.4],["江蘇",77.2,37.7],["安徽",63.3,39.7],["湖北",37.2,51.7],["四川",6.7,52.6],["重慶",14.4,57.3],["貴州",7.2,68.6],["湖南",34.4,64.9],["江西",57.2,64.9],["浙江",81.7,59.8],["上海",90.6,49.6],["福建",70,71.1],["廣西",17.8,80.9],["廣東",43.3,81.7],["海南",23.3,97.3]];
+  var PROV=[["內蒙古",25.6,4],["遼寧",91.1,3.5],["寧夏",5.6,21.2],["甘肅",5,29.3],["陝西",15.6,20.3],["山西",37.2,22.2],["河北",51.7,19.4],["天津",66.7,16],["山東",70,26.3],["河南",47.8,40.4],["江蘇",77.2,37.7],["安徽",63.3,39.7],["湖北",37.2,51.7],["四川",6.7,52.6],["重慶",14.4,57.3],["貴州",7.2,68.6],["湖南",34.4,64.9],["江西",57.2,64.9],["浙江",81.7,59.8],["福建",70,71.1],["廣西",17.8,80.9],["廣東",52,77.5],["海南",23.3,97.3]];
   var GATE='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 14 L24 5 L42 14 L39 19 L9 19 Z" fill="currentColor"/><rect x="12" y="21" width="24" height="5" fill="currentColor"/><rect x="13" y="28" width="5" height="13" fill="currentColor"/><rect x="30" y="28" width="5" height="13" fill="currentColor"/><path d="M20 41 L20 33 Q24 29 28 33 L28 41 Z" fill="currentColor"/></svg>';
   function $(id){return document.getElementById(id)}
   function byId(id){for(var i=0;i<CITIES.length;i++)if(CITIES[i].id===id)return CITIES[i]}
@@ -207,7 +209,8 @@ button:focus-visible{outline:4px solid #1d5fd6;outline-offset:2px}
   /* 地圖圖層 */
   var map=$("map");
   PROV.forEach(function(p){var s=document.createElement("span");s.className="prov";s.textContent=p[0];s.style.left=p[1]+"%";s.style.top=p[2]+"%";map.appendChild(s)});
-  [["黃河",61,25.5],["長江",50,55.5]].forEach(function(r){var s=document.createElement("span");s.className="river";s.textContent=r[0];s.style.left=r[1]+"%";s.style.top=r[2]+"%";map.appendChild(s)});
+  [["上海",88.17,49.84],["廣州",42.56,83.61],["武漢",48.39,52.61],["長沙",40.78,62.64],["青島",82.11,28.3]].forEach(function(m){var s=document.createElement("span");s.className="mod";s.innerHTML="<i></i>"+m[0];s.style.left=m[1]+"%";s.style.top=m[2]+"%";map.appendChild(s)});
+  [["黃河",28,33],["長江",50,55.5]].forEach(function(r){var s=document.createElement("span");s.className="river";s.textContent=r[0];s.style.left=r[1]+"%";s.style.top=r[2]+"%";map.appendChild(s)});
   var pins={};
   CITIES.forEach(function(c){
     var b=document.createElement("button");b.type="button";b.className="pin d-"+c.d;b.style.left=c.x+"%";b.style.top=c.y+"%";
@@ -217,7 +220,7 @@ button:focus-visible{outline:4px solid #1d5fd6;outline-offset:2px}
     map.appendChild(b);pins[c.id]=b;
   });
   var provOn=true;
-  $("provBtn").onclick=function(){provOn=!provOn;map.classList.toggle("noprov",!provOn);this.textContent="現代省份："+(provOn?"開":"關")};
+  $("provBtn").onclick=function(){provOn=!provOn;map.classList.toggle("noprov",!provOn);this.textContent="現代地名："+(provOn?"開":"關")};
 
   /* 時間軸 */
   var eraBtns=[],era=null;
@@ -249,7 +252,7 @@ button:focus-visible{outline:4px solid #1d5fd6;outline-offset:2px}
   /* 認識古都 */
   function startView(){
     $("panel").innerHTML='<div class="start"><p style="font-size:30px;font-weight:900;margin:0 0 10px" class="serif">歡迎來到古代中國！</p>'+
-      '<p>① 先找到地圖上的 <b>黃河</b> 和 <b>長江</b>，古都大多在這兩條大河附近。</p>'+
+      '<p>① 先找到地圖上的 <b>黃河</b> 和 <b>長江</b>，古都大多在這兩條大河附近。藍色小點是 <b>現在的大城市</b>（上海、武漢、廣州……），可以拿來對照位置。</p>'+
       '<p>② 點地圖上的 <b>城門圖示</b>，看看古代都城叫什麼、現在是哪個城市、哪些文人在那裡留下名篇。</p>'+
       '<p>③ 點上方的 <b>朝代</b>，看看那個時代的都城在哪裡。</p>'+
       '<p>④ 認識好了，按右上角的 <b>🔍 線索挑戰</b>，看看誰能把詩句送回正確的古都！</p></div>';
